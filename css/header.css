@@ -1,0 +1,53 @@
+.custom-navbar {
+    background-color: #0A4D3C;
+    padding: 0.5rem 1rem;
+}
+
+.logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.custom-navbar .nav-link {
+    color: #FFEFD6;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.custom-navbar .nav-link:hover {
+    color: #FCB92C;
+    text-decoration: underline;
+}
+
+.navbar-nav {
+    align-items: center;
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-toggler {
+    border-color: #FFEFD6;
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='%23FFEFD6' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,239,214, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.nav-user-icon {
+    font-size: 24px;   
+}
+
+@media (min-width: 992px) {
+    .user-icon-desktop {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+}

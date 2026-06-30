@@ -1,0 +1,209 @@
+@font-face {
+    font-family: 'My Font';
+    src: url('../lib/font/1FTV-HF-Gesco.ttf') format('truetype');
+}
+
+body {
+    font-family: 'My Font', serif;
+    background: linear-gradient(135deg, #FFEFD6 0%, #f5e6c8 100%);
+    color: #0A4D3C;
+    line-height: 1.6;
+}
+
+/* Contact Section */
+.contact-section {
+    padding: 80px 0;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+}
+
+.contact-section h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #C70E1C;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.contact-section .lead {
+    font-size: 1.25rem;
+    color: #0A4D3C;
+    opacity: 0.9;
+}
+
+/* Toggle Buttons */
+.contact-toggle {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+}
+
+.toggle-btn {
+    background-color: #fff;
+    border: 2px solid #FCB92C;
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #0A4D3C;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-btn.active,
+.toggle-btn:hover {
+    background-color: #FCB92C;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Contact Form */
+.contact-form {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+
+.contact-form:hover {
+    transform: translateY(-5px);
+}
+
+.contact-form h3 {
+    color: #0A4D3C;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #FCB92C;
+    padding-bottom: 10px;
+}
+
+.form-control {
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #FCB92C;
+    box-shadow: 0 0 8px rgba(252, 185, 44, 0.3);
+}
+
+.btn-submit {
+    background-color: #C70E1C;
+    color: #fff;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn-submit:hover {
+    background-color: #a50b16;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Contact Info */
+.contact-info {
+    background-color: #fff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 30px;
+    transition: transform 0.3s ease;
+}
+
+.contact-info:hover {
+    transform: translateY(-5px);
+}
+
+.contact-info h3 {
+    color: #0A4D3C;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #FCB92C;
+    padding-bottom: 10px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.contact-info a {
+    color: #0A4D3C;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.contact-info a:hover {
+    color: #FCB92C;
+}
+
+.social-icons a {
+    color: #fff;
+    background-color: #0A4D3C;
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 8px;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: #FCB92C;
+    transform: scale(1.1);
+}
+
+/* Google Maps */
+.map-container {
+    margin-top: 40px;
+    height: 350px;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 3px solid #FCB92C;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 40px 15px;
+    }
+
+    .contact-section h1 {
+        font-size: 2rem;
+    }
+
+    .toggle-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+    }
+
+    .contact-form {
+        padding: 25px;
+    }
+
+    .contact-info {
+        padding: 25px;
+    }
+
+    .map-container {
+        height: 250px;
+    }
+}

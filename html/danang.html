@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đà Nẵng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="../img/logo.png">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/danang.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <!-- Hero Section (Phần mở đầu) -->
+    <section id="hero-section">
+        <div class="hero-slideshow">
+            <div class="hero-slide active"
+                style="background-image: url('../img/trangchu/mientrung/danang/mykhe.jfif');">
+            </div>
+            <div class="hero-slide" style="background-image: url('../img/trangchu/mientrung/danang/chocon.jfif');">
+            </div>
+            <div class="hero-slide" style="background-image: url('../img/trangchu/mientrung/danang/miquang.jfif');">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Khám phá ẩm thực Đà Nẵng <br> Thành phố của biển và vị ngon!</h1>
+            <p class="hero-description">Từ mì Quảng đậm đà, bánh tráng cuốn thịt heo tươi ngon đến hải sản nướng thơm
+                lừng, Đà Nẵng là thiên đường ẩm thực chờ bạn khám phá.</p>
+            <a href="#food-map" class="cta-button">Tìm món ngon ngay!</a>
+        </div>
+    </section>
+
+    <!-- Section 1: Bản đồ ẩm thực Đà Nẵng -->
+    <section id="food-map">
+        <div class="container">
+            <h2 class="section-title">Lạc lối trong bản đồ món ngon Đà Nẵng</h2>
+            <p class="section-description">Tìm quán ngon theo khu vực, từ biển Mỹ Khê đến chợ Cồn sôi động!</p>
+            <div class="filter-menu">
+                <button class="filter-btn active" data-type="all">Tất cả</button>
+                <button class="filter-btn" data-type="haisan">Hải sản</button>
+                <button class="filter-btn" data-type="anvat">Ăn vặt</button>
+                <button class="filter-btn" data-type="monchinh">Món chính</button>
+                <button class="filter-btn" data-type="douong">Đồ uống</button>
+                <select class="filter-btn" id="price-filter">
+                    <option value="all">Giá tiền</option>
+                    <option value="binhdan">Bình dân</option>
+                    <option value="trungcap">Trung cấp</option>
+                    <option value="caocap">Cao cấp</option>
+                </select>
+            </div>
+            <button id="find-near-me">Tìm gần tôi</button>
+            <div id="map-container"></div>
+        </div>
+    </section>
+
+    <!-- Section 2: Món ăn đặc trưng Đà Nẵng -->
+    <section id="food-specialties">
+        <div class="container">
+            <h2 class="section-title">Những món ăn làm nên tên tuổi Đà Nẵng</h2>
+            <p class="section-description">Khám phá các món ăn biểu tượng từ mì Quảng đậm đà đến chè sầu riêng thơm
+                lừng!</p>
+            <div class="filter-menu">
+                <button class="filter-btn active" data-type="all">Tất cả</button>
+                <button class="filter-btn" data-type="man">Mặn</button>
+                <button class="filter-btn" data-type="ngot">Ngọt</button>
+                <button class="filter-btn" data-type="anvat">Ăn vặt</button>
+                <select class="filter-btn" id="spicy-filter">
+                    <option value="all">Mức độ cay</option>
+                    <option value="khongcay">Không cay</option>
+                    <option value="cay">Cay</option>
+                </select>
+                <select class="filter-btn" id="suitable-filter">
+                    <option value="all">Phù hợp cho</option>
+                    <option value="giadinh">Gia đình</option>
+                    <option value="banbe">Bạn bè</option>
+                    <option value="capdoi">Cặp đôi</option>
+                </select>
+            </div>
+            <button class="random-btn">Gợi ý ngẫu nhiên</button>
+            <div class="row" id="food-list"></div>
+        </div>
+    </section>
+
+    <!-- Modal for Food Details -->
+    <div class="modal fade" id="recipeModal" tabindex="-1" aria-labelledby="recipeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="recipeModalLabel"></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <section id="market-stories">
+        <div class="container">
+            <h2 class="section-title">Hồn chợ Đà Nẵng qua từng món ăn</h2>
+            <p class="section-description">Khám phá câu chuyện ẩm thực qua các khu chợ nổi tiếng của Đà Nẵng!</p>
+            <div class="timeline-container">
+                <button class="nav-btn left"><i class="fas fa-chevron-left"></i></button>
+                <div class="timeline">
+                    <div class="timeline-card" data-market="con">
+                        <img src="../img/trangchu/mientrung/danang/chocon.jfif" alt="Chợ Cồn">
+                        <h5>Chợ Cồn</h5>
+                        <p>Nổi tiếng với bánh bèo, bánh bột lọc, chè bắp.</p>
+                        <p class="quote">“Chợ Cồn là nơi tôi tìm thấy tuổi thơ qua từng chén bánh bèo thơm lừng” – Cô Lan, tiểu thương.</p>
+                    </div>
+                    <div class="timeline-card" data-market="han">
+                        <img src="../img/trangchu/mientrung/danang/chohan.jfif" alt="Chợ Hàn">
+                        <h5>Chợ Hàn</h5>
+                        <p>Thiên đường hải sản tươi sống và mì Quảng.</p>
+                        <p class="quote">“Mì Quảng ở đây phải ăn nóng, chan ít nước dùng mới đúng điệu!” – Anh Nam, đầu bếp.</p>
+                    </div>
+                    <div class="timeline-card" data-market="bacmyan">
+                        <img src="../img/trangchu/mientrung/danang/chodem.jfif" alt="Chợ Bắc Mỹ An">
+                        <h5>Chợ Bắc Mỹ An</h5>
+                        <p>Bánh tráng nướng, gỏi bò khô.</p>
+                        <p class="quote">“Bánh tráng nướng ở chợ này cay xè lưỡi nhưng ai cũng ghiền!” – Chị Hương, food blogger.</p>
+                    </div>
+                </div>
+                <button class="nav-btn right"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Trải nghiệm ẩm thực đường phố -->
+    <section id="street-food">
+        <div class="container">
+            <h2 class="section-title">Lang thang phố Đà Nẵng, ăn gì ngon?</h2>
+            <p class="section-description">Tái hiện không khí ăn uống đường phố sôi động từ vỉa hè đến xe đẩy!</p>
+            <div id="streetFoodCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="../img/trangchu/mientrung/danang/banhtrang.jfif" alt="Bánh tráng nướng">
+                        <div class="carousel-caption">
+                            <h5>Bánh tráng nướng</h5>
+                            <p>“Pizza Đà Nẵng” với trứng, pate, xúc xích, giòn rụm khó cưỡng.</p>
+                            <p class="address">Bánh tráng nướng cô Hạnh, 78 Lê Duẩn</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="../img/trangchu/mientrung/danang/kembo.jfif" alt="Kem bơ">
+                        <div class="carousel-caption">
+                            <h5>Kem bơ</h5>
+                            <p>Mềm mịn, thơm mùi bơ, topping dừa khô béo ngậy.</p>
+                            <p class="address">Kem bơ cô Hà, 123 Nguyễn Văn Linh</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="../img/trangchu/mientrung/danang/ochut.jfif" alt="Ốc hút">
+                        <div class="carousel-caption">
+                            <h5>Ốc hút</h5>
+                            <p>Ốc xào sả ớt, cay nồng, hút đến giọt cuối.</p>
+                            <p class="address">Ốc hút chị Mai, 45 Trần Phú</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="../img/trangchu/mientrung/danang/trasua.jfif" alt="Trà sữa nhà làm">
+                        <div class="carousel-caption">
+                            <h5>Trà sữa nhà làm</h5>
+                            <p>Thơm vị trà, topping trân châu dai giòn.</p>
+                            <p class="address">Trà sữa cô Lan, 12 Ông Ích Khiêm</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#streetFoodCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#streetFoodCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+            <a href="#street-food-list" class="more-btn">Xem thêm</a>
+        </div>
+    </section>
+
+    <!-- Section 5: Sự kiện ẩm thực Đà Nẵng -->
+    <section id="food-events">
+        <div class="container">
+            <h2 class="section-title">Sự kiện ẩm thực – Đừng bỏ lỡ!</h2>
+            <p class="section-description">Cập nhật các lễ hội và sự kiện ẩm thực sôi động tại Đà Nẵng!</p>
+            <div class="filter-menu">
+                <button class="filter-btn active" data-month="all">Tất cả</button>
+                <button class="filter-btn" data-month="3">Tháng 3</button>
+                <button class="filter-btn" data-month="4">Tháng 4</button>
+                <button class="filter-btn" data-month="6">Tháng 6</button>
+                <select class="filter-btn" id="type-filter">
+                    <option value="all">Loại sự kiện</option>
+                    <option value="lehoi">Lễ hội</option>
+                    <option value="workshop">Workshop</option>
+                    <option value="thinauan">Thi nấu ăn</option>
+                </select>
+            </div>
+            <div class="row" id="event-list">
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Video hướng dẫn nấu món Đà Nẵng -->
+    <section id="cooking-videos">
+        <div class="container">
+            <h2 class="section-title">Vào bếp với món ngon Đà Nẵng</h2>
+            <p class="section-description">Học cách nấu các món đặc trưng Đà Nẵng ngay tại nhà!</p>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <iframe id="main-video" src="https://www.youtube.com/embed/Sjt-jd2Smyc?si=qYi3NNvZKtVY_8yL"
+                        title="Hướng dẫn làm bánh tráng cuốn thịt heo" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                    <button class="play-pause-btn" id="play-pause-btn"><i class="fas fa-play"></i></button>
+                </div>
+                <p class="video-caption">Học cách làm bánh tráng cuốn thịt heo chuẩn vị Đà Nẵng chỉ trong 5 phút!</p>
+            </div>
+            <div class="suggested-videos">
+                <a href="https://www.youtube.com/embed/FyuS9Mh4W-8?si=FBuB4bDeTQR7poiG" target="_blank"
+                    class="suggested-video">
+                    <img src="../img/trangchu/mientrung/danang/mam.jfif" alt="Cách pha mắm nêm">
+                    <p>Cách pha mắm nêm</p>
+                </a>
+                <a href="https://www.youtube.com/embed/mRYABUuK6RE?si=or6qNb4vdp5ZOF-6" target="_blank"
+                    class="suggested-video">
+                    <img src="../img/trangchu/mientrung/danang/miquang.jfif" alt="Cách nấu mì Quảng">
+                    <p>Cách nấu mì Quảng</p>
+                </a>
+                <a href="https://www.youtube.com/embed/MXFdIvfsCto?si=UnmtepxmLKhO82FL" target="_blank"
+                    class="suggested-video">
+                    <img src="../img/trangchu/mientrung/danang/kembo.jfif" alt="Cách làm kem bơ">
+                    <p>Cách làm kem bơ</p>
+                </a>
+            </div>
+            <a href="https://www.youtube.com/channel/UCexample" target="_blank" class="more-videos-btn">Xem thêm
+                video</a>
+        </div>
+    </section>
+
+    <!-- Section 7: Chia sẻ khoảnh khắc ẩm thực -->
+    <section id="share-food">
+        <div class="container">
+            <h2 class="section-title">Check-in món ngon Đà Nẵng</h2>
+            <p class="section-description">Chia sẻ khoảnh khắc ẩm thực của bạn và lan tỏa tình yêu với món ngon Đà Nẵng!
+            </p>
+            <div class="photo-grid">
+                <div class="photo-card">
+                    <img src="../img/trangchu/mientrung/danang/miquang.jfif" alt="Mì Quảng">
+                    <div class="photo-overlay">
+                        <p>@danangfoodlover: Tô mì này là cả bầu trời tuổi thơ!</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="../img/trangchu/mientrung/danang/banhxeo.jfif" alt="Bánh xèo">
+                    <div class="photo-overlay">
+                        <p>@foodie4life: Bánh xèo Đà Nẵng ngon quên lối về!</p>
+                    </div>
+                </div>
+                <div class="photo-card">
+                    <img src="../img/trangchu/mientrung/danang/haisan.jfif" alt="Hải sản nướng">
+                    <div class="photo-overlay">
+                        <p>@travelwithtaste: Biển Đà Nẵng, hải sản là số 1!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="share-btn" data-bs-toggle="modal" data-bs-target="#shareModal">Chia sẻ ảnh của bạn</button>
+        </div>
+    </section>
+
+    <!-- Modal for Sharing Photos -->
+    <div class="modal fade" id="shareModal" tabindex="-1" aria-labelledby="shareModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="shareModalLabel">Chia sẻ khoảnh khắc ẩm thực</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="share-form">
+                        <div class="mb-3">
+                            <label for="instagram-name" class="form-label">Tên Instagram</label>
+                            <input type="text" class="form-control" id="instagram-name" placeholder="@username"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="food-name" class="form-label">Tên món ăn</label>
+                            <input type="text" class="form-control" id="food-name" placeholder="Ví dụ: Mì Quảng"
+                                required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="caption" class="form-label">Mô tả</label>
+                            <textarea class="form-control" id="caption" rows="4"
+                                placeholder="Chia sẻ cảm nhận của bạn..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="food-image" class="form-label">Ảnh món ăn</label>
+                            <input type="file" class="form-control" id="food-image" accept="image/*" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"
+                            style="background: #2E8B57; border: none;">Gửi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 8: Gợi ý tour ẩm thực Đà Nẵng -->
+    <section id="food-tours">
+        <div class="container">
+            <h2 class="section-title">Hành trình khám phá ẩm thực Đà Nẵng</h2>
+            <p class="section-description">Khám phá các tour ẩm thực ngắn, từ chợ Cồn sôi động đến bãi biển Mỹ Khê thơ
+                mộng!</p>
+            <div class="filter-menu">
+                <button class="filter-btn active" data-time="all">Tất cả</button>
+                <button class="filter-btn" data-time="sang">Sáng</button>
+                <button class="filter-btn" data-time="chieu">Chiều</button>
+                <button class="filter-btn" data-time="toi">Tối</button>
+                <select class="filter-btn" id="price-filter">
+                    <option value="all">Giá tiền</option>
+                    <option value="binhdan">Bình dân (<500k)< /option>
+                    <option value="trungcap">Trung cấp (500k-1tr)</option>
+                    <option value="caocap">Cao cấp (>1tr)</option>
+                </select>
+                <select class="filter-btn" id="type-filter">
+                    <option value="all">Loại món</option>
+                    <option value="anvat">Ăn vặt</option>
+                    <option value="haisan">Hải sản</option>
+                    <option value="monchinh">Món chính</option>
+                </select>
+            </div>
+            <div class="row" id="tour-list">
+            </div>
+            <button class="custom-tour-btn" data-bs-toggle="modal" data-bs-target="#customTourModal">Tùy chỉnh
+                tour</button>
+        </div>
+    </section>
+
+    <!-- Modal for Custom Tour -->
+    <div class="modal fade" id="customTourModal" tabindex="-1" aria-labelledby="customTourModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="customTourModalLabel">Tùy chỉnh tour ẩm thực</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="custom-tour-form">
+                        <div class="mb-3">
+                            <label for="tour-name" class="form-label">Họ và tên</label>
+                            <input type="text" class="form-control" id="tour-name" placeholder="Nhập họ tên" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tour-email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="tour-email" placeholder="Nhập email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tour-time" class="form-label">Thời gian mong muốn</label>
+                            <select class="form-control" id="tour-time" required>
+                                <option value="">Chọn thời gian</option>
+                                <option value="sang">Sáng</option>
+                                <option value="chieu">Chiều</option>
+                                <option value="toi">Tối</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="tour-preferences" class="form-label">Yêu cầu món ăn/quán</label>
+                            <textarea class="form-control" id="tour-preferences" rows="4"
+                                placeholder="Ví dụ: Muốn ăn mì Quảng, hải sản nướng..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"
+                            style="background: #2E8B57; border: none;">Gửi yêu cầu</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 24h ở ĐN ăn gì -->
+    <section id="food-timeline">
+        <div class="container">
+            <h2 class="section-title">24h Ăn Gì Ở Đà Nẵng</h2>
+            <p class="section-description">Khám phá hành trình ẩm thực suốt 24 giờ với những món ngon và quán ăn nổi
+                bật!</p>
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                <div class="timeline-item left">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h5>7:00 - Mì Quảng</h5>
+                        <p>Tô mì Quảng sáng sớm với sợi mì dai, nước dùng đậm đà, topping tôm, thịt, đậu phộng rang.</p>
+                        <p><strong>Quán gợi ý:</strong> Mì Quảng Bà Mua, 123 Lê Duẩn</p>
+                        <a href="#food-map">Xem quán trên bản đồ</a>
+                    </div>
+                    <div class="timeline-image">
+                        <img src="../img/trangchu/mientrung/danang/miquang.jfif" alt="Mì Quảng">
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h5>12:00 - Hải sản nướng</h5>
+                        <p>Buổi trưa thưởng thức tôm, mực, cá nướng trên than hoa, chấm muối ớt xanh.</p>
+                        <p><strong>Quán gợi ý:</strong> Hải sản Bé Mặn, 45 Võ Nguyên Giáp</p>
+                        <a href="#food-map">Xem quán trên bản đồ</a>
+                    </div>
+                    <div class="timeline-image">
+                        <img src="../img/trangchu/mientrung/danang/haisan.jfif" alt="Hải sản nướng">
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h5>15:00 - Bánh xèo</h5>
+                        <p>Buổi chiều nhâm nhi bánh xèo giòn rụm, nhân tôm, giá, chấm nước mắm chua ngọt.</p>
+                        <p><strong>Quán gợi ý:</strong> Bánh xèo Cô Hạnh, 78 Nguyễn Văn Linh</p>
+                        <a href="#food-map">Xem quán trên bản đồ</a>
+                    </div>
+                    <div class="timeline-image">
+                        <img src="../img/trangchu/mientrung/danang/banhxeo.jfif" alt="Bánh xèo">
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h5>18:00 - Trà sữa nhà làm</h5>
+                        <p>Buổi tối thư giãn với trà sữa thơm vị trà, topping trân châu dai giòn.</p>
+                        <p><strong>Quán gợi ý:</strong> Trà sữa Nhà Làm, 12 Trần Phú</p>
+                        <a href="#food-map">Xem quán trên bản đồ</a>
+                    </div>
+                    <div class="timeline-image">
+                        <img src="../img/trangchu/mientrung/danang/trasua.jfif" alt="Trà sữa">
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <h5>22:00 - Ốc hút</h5>
+                        <p>Khuya lai rai với ốc xào sả ớt, cay nồng, hút đến giọt cuối.</p>
+                        <p><strong>Quán gợi ý:</strong> Ốc hút Chị Mai, 45 Trần Phú</p>
+                        <a href="#food-map">Xem quán trên bản đồ</a>
+                    </div>
+                    <div class="timeline-image">
+                        <img src="../img/trangchu/mientrung/danang/ochut.jfif" alt="Ốc hút">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/loadLayout.js"></script>
+    <script src="../js/danang.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+
+</html>

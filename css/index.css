@@ -1,0 +1,53 @@
+@font-face {
+    font-family: 'My Font';
+    src: url('../lib/font/1FTV-HF-Gesco.ttf') format('truetype');
+}
+
+body {
+    font-family: 'My Font', serif;
+    background-color: #FFEFD6;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Video nền */
+.video-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+/* Nút chuyển tiếp */
+.overlay {
+    position: absolute;
+    bottom: 50px;
+    width: 100%;
+    text-align: center;
+}
+
+.btn-next {
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #FFEFD6;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1.5px solid #FFEFD6;
+    border-radius: 25px;
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-next:hover {
+    background: rgba(255, 255, 255, 0.25);
+    color: #FCB92C;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.25);
+}

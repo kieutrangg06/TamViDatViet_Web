@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trang chủ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link rel="icon" type="image/x-icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/trangchu.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <!-- Carousel -->
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel" style="width: 100%; margin: 0; padding: 0;">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3" aria-label="Slide 4"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4" aria-label="Slide 5"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5" aria-label="Slide 6"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="../img/trangchu/1.jfif" class="d-block w-100" alt="Ảnh 1">
+            </div>
+            <div class="carousel-item">
+                <img src="../img/trangchu/2.jfif" class="d-block w-100" alt="Ảnh 2">
+            </div>
+            <div class="carousel-item">
+                <img src="../img/trangchu/3.jfif" class="d-block w-100" alt="Ảnh 3">
+            </div>
+            <div class="carousel-item">
+                <img src="../img/trangchu/4.jfif" class="d-block w-100" alt="Ảnh 4">
+            </div>
+            <div class="carousel-item">
+                <img src="../img/trangchu/5.jfif" class="d-block w-100" alt="Ảnh 5">
+            </div>
+            <div class="carousel-item">
+                <img src="../img/trangchu/6.jfif" class="d-block w-100" alt="Ảnh 6">
+            </div>
+        </div>
+    </div>
+
+    <!-- Map -->
+    <div class="container mt-1 pt-5">
+        <h2 class="journey-title">Vẽ nên hành trình của riêng bạn</h2>
+        <div id="map" class="mb-5"></div>
+    </div>
+
+    <!-- Video Intro -->
+    <section class="position-relative overflow-hidden bg-dark text-white">
+        <div class="ratio ratio-16x9">
+            <video class="w-100 h-100 object-fit-cover" autoplay muted loop playsinline>
+                <source src="../img/intro.mp4" type="video/mp4">
+                Trình duyệt không hỗ trợ video.
+            </video>
+        </div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center align-items-center px-3" style="background:rgba(0,0,0,.6);">
+            <span class="d-none d-md-block fw-bold lh-1 text-gradient-1 user-select-none" style="writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(16px,2.8vh,22px);letter-spacing:2px;">
+                KHÁM PHÁ
+            </span>
+            <div class="col-12 col-md-6 my-4">
+                <p class="fs-5 text-center text-md-start">
+                    Từ miền núi phía Bắc đến đồng bằng Nam Bộ, ẩm thực Việt Nam
+                    <strong class="yellow">đa dạng</strong> với hàng ngìn món ăn <strong class="yellow">đặc trưng</strong>.
+                    Mỗi vùng miền mang đến những <strong class="yellow">hương vị riêng biệt</strong>,
+                    từ món ăn <strong class="yellow">truyền thống</strong> đến <strong class="yellow">đặc sản địa phương</strong>,
+                    tất cả đều sẵn sàng chờ bạn <strong class="yellow">khám phá</strong>.
+                </p>
+            </div>
+            <span class="d-none d-md-block fw-bold lh-1 text-gradient-2 user-select-none" style="writing-mode:vertical-rl;text-orientation:upright;font-size:clamp(16px,2.8vh,22px);letter-spacing:2px;">
+                VIỆT NAM
+            </span>
+        </div>
+    </section>
+
+    <!-- Vietnam Info -->
+    <div class="vietnam-con container text-center py-5">
+        <h2 class="vietnam-title mb-5">VIỆT NAM</h2>
+        <div class="row g-4 justify-content-center">
+            <div class="col-12 col-md-6 col-lg-2">
+                <div class="vncard h-100">
+                    <h1 class="count" data-target="331212">0</h1>
+                    <p class="label">KM²</p>
+                    <p class="desc">
+                        Tổng diện tích lãnh thổ Việt Nam, trải dài từ Bắc xuống Nam với địa hình phong phú từ núi, đồng bằng đến biển đảo.
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2">
+                <div class="vncard image p-0 h-100">
+                    <img src="../img/trangchu/VietNam.jfif" alt="Việt Nam" class="img-fluid h-100 w-100 rounded">
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2">
+                <div class="vncard h-100">
+                    <h1 class="count" data-target="34">0</h1>
+                    <p class="label">TỈNH THÀNH</p>
+                    <p class="desc">
+                        Việt Nam gồm 34 tỉnh thành, mỗi nơi mang một bản sắc văn hóa riêng biệt, góp phần tạo nên sự đa dạng thống nhất.
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2">
+                <div class="vncard h-100">
+                    <h1 class="count" data-target="54">0</h1>
+                    <p class="label">DÂN TỘC</p>
+                    <p class="desc">
+                        Với 54 dân tộc anh em cùng sinh sống, Việt Nam là đất nước của sự đa dạng văn hóa, ngôn ngữ và phong tục.
+                    </p>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-2">
+                <div class="vncard h-100">
+                    <h1 class="count" data-target="3000">0</h1>
+                    <p class="label">MÓN ĂN</p>
+                    <p class="desc">
+                        Ẩm thực Việt Nam phong phú với hàng ngàn món ăn đặc trưng như phở, bún chả, bánh mì... Mỗi vùng miền là một trải nghiệm vị giác riêng biệt.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Culinary Regions -->
+    <section class="amthuc-mien">
+        <div class="container">
+            <h2 class="amthuc-title text-center mb-5">Gói trọn hồn Việt</h2>
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <div class="mien-container">
+                        <div class="mien-title">
+                            <span class="mien-name" style="color: #C70E1C">BẮC</span>
+                        </div>
+                        <div class="mien-content">
+                            <p>
+                                <strong>Ẩm thực miền Bắc</strong> mang đậm nét thanh tao, tinh tế với <strong>hương vị nhẹ nhàng</strong>,
+                                không quá cay, ngọt hay béo. Sự <strong>cân bằng</strong> trong từng món ăn thể hiện rõ nét văn hóa ẩm thực lâu đời, cổ kính nơi đất kinh kỳ. Những món như
+                                <a href="#" class="dish-link">phở Hà Nội</a> với nước dùng trong, thơm ngọt hay
+                                <a href="#" class="dish-link">bún thang</a> cầu kỳ, thanh đạm chính là minh chứng cho sự khéo léo ấy. Nếu bạn yêu thích sự mộc mạc nhưng tinh tế, hãy một lần ghé miền Bắc để khám phá trọn vẹn <strong>hương vị đất Thăng Long xưa</strong>.
+                            </p>
+                            <a href="../html/mienbac.html" class="btn btn-outline-danger mt-3">Xem thêm</a>
+                        </div>
+                    </div>
+                    <div class="mien-container">
+                        <div class="mien-title">
+                            <span class="mien-name" style="color: #FCB92C;">TRUNG</span>
+                        </div>
+                        <div class="mien-content">
+                            <p>
+                                <strong>Ẩm thực miền Trung</strong> đậm đà, cay nồng và đầy bản sắc, phản ánh khí hậu khắc nghiệt và tinh thần kiên cường của con người nơi đây. Mỗi món ăn là sự hòa quyện của nhiều tầng <strong>hương vị đậm đà</strong>,
+                                tạo nên ấn tượng khó quên. <a href="#" class="dish-link">Bún bò Huế</a> với <strong>vị cay nồng</strong> đặc trưng, hay <a href="../html/miquang.html" class="dish-link">mì Quảng</a> với nước dùng sánh đậm, đều là những biểu tượng khó cưỡng. Nếu bạn mê những <strong>hương vị mạnh mẽ</strong> và đầy cá tính, hãy để vị giác bạn lên đường cùng miền Trung gió Lào nắng cháy.
+                            </p>
+                            <a href="../html/mientrung.html" class="btn btn-outline-danger mien-trung mt-3" style="color: #FCB92C; border-color: #FCB92C;">Xem thêm</a>
+                        </div>
+                    </div>
+                    <div class="mien-container">
+                        <div class="mien-title">
+                            <span class="mien-name" style="color: #0A4D3C;">NAM</span>
+                        </div>
+                        <div class="mien-content">
+                            <p>
+                                <strong>Ẩm thực miền Nam</strong> lại ngọt ngào, phóng khoáng như chính con người và vùng đất Nam Bộ trù phú. Sự kết hợp hài hòa giữa các nguyên liệu dân dã đã tạo nên những món ăn đầy màu sắc và <strong>hương vị ngọt ngào, thơm béo</strong> như
+                                <a href="#" class="dish-link">cá kho tộ</a> hay
+                                <a href="#" class="dish-link">hủ tiếu Nam Vang</a>. Nếu bạn muốn cảm nhận sự hào sảng, chân chất qua từng món ăn, hãy để hành trình khám phá bắt đầu từ miền Tây <strong>sông nước đậm đà vị quê</strong>.
+                            </p>
+                            <a href="../html/miennam.html" class="btn btn-outline-danger mien-nam mt-3" style="color: #0A4D3C; border-color: #0A4D3C;">Xem thêm</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5 text-center position-relative">
+                    <img src="../img/trangchu/map.png" alt="Bản đồ ẩm thực Việt Nam" class="img-fluid rounded">
+                    <div class="map-region region-bac hover-trigger">
+                        <a href="../html/mienbac.html" class="map-pin-link">
+                            <i class="fa-solid fa-location-dot map-pin"></i>
+                        </a>
+                    </div>
+                    <div class="map-region region-trung hover-trigger">
+                        <a href="../html/mientrung.html" class="map-pin-link">
+                            <i class="fa-solid fa-location-dot map-pin"></i>
+                        </a>
+                    </div>
+                    <div class="map-region region-nam hover-trigger">
+                        <a href="../html/miennam.html" class="map-pin-link">
+                            <i class="fa-solid fa-location-dot map-pin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section class="founder-section py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-5 text-center mb-4 mb-md-0">
+                    <div class="founder-card mx-auto p-4">
+                        <img src="../img/trangchu/kieutrang.JPG" alt="Ảnh nhà sáng lập" class="founder-img mb-3">
+                        <h4 class="founder-name">Lê Thị Kiều Trang</h4>
+                        <p><i class="fas fa-phone-alt me-2 text-success"></i>0354491100</p>
+                        <p><i class="fas fa-envelope me-2 text-danger"></i>kieutrangg06123@gamil.com</p>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <h2 class="founder-title mb-4 text-md-start text-center">Tâm Vị Đất Việt</h2>
+                    <p class="text-justify px-2 px-md-0" style="font-size: 16px; line-height: 1.8; text-align: justify;">
+                        Mang sứ mệnh lưu giữ và lan tỏa tinh hoa ẩm thực truyền thống Việt Nam. Dưới dạng bản đồ trải nghiệm, người dùng có thể khám phá món ăn đặc trưng theo từng vùng miền, tỉnh thành, kèm theo hình ảnh, câu chuyện, và nét văn hóa đằng sau mỗi hương vị. Không chỉ là nơi giới thiệu món ăn, trang web còn là hành trình gợi nhớ cội nguồn, đánh thức niềm tự hào dân tộc qua từng bát cơm, chén nước mắm – những điều bình dị mà sâu sắc nhất trong tâm hồn người Việt.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/trangchu.js"></script>
+    <script src="../js/loadLayout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

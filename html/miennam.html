@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Miền Nam</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Lobster&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="icon" type="image/x-icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/miennam.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="preloader-text">Di sản ẩm thực</div>
+    </div>
+
+    <div class="custom-cursor"></div>
+
+    <div id="progress-bar"></div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <video autoplay muted loop>
+            <source src="../img/trangchu/miennam/chonoi.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <div class="hero-text animate-text">
+                <h1>Ẩm thực miền Nam</h1>
+                <p>Thưởng thức món ngon đậm chất Nam Bộ, từ chợ nổi đến phố thị</p>
+            </div>
+            <div class="search-bar">
+                <div class="search-container">
+                    <input type="text" id="citySearch" class="search-input" placeholder="Gõ tỉnh thành...">
+                    <button class="search-btn" onclick="searchCity()"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characteristics Section -->
+    <section id="characteristics" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Hồn Nam Bộ</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="../img/trangchu/miennam/laumam.jfif" class="card-img-top" alt="Lẩu mắm">
+                        <div class="card-body">
+                            <h4 class="card-title">Món ăn phóng khoáng</h4>
+                            <p class="card-text">
+                                Ẩm thực miền Nam nổi bật với vị ngọt thanh, cay nhẹ, sử dụng nhiều nước dừa và trái cây nhiệt đới. Những món như lẩu mắm hay cá lóc nướng trui mang đậm sự gần gũi với thiên nhiên sông nước.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="../img/trangchu/miennam/banhxeo.jfif" class="card-img-top" alt="Bánh xèo">
+                        <div class="card-body">
+                            <h4 class="card-title">Đa dạng văn hóa</h4>
+                            <p class="card-text">
+                                Sự giao thoa giữa văn hóa Việt, Khmer, Chăm, và Hoa tạo nên những món ăn độc đáo như bánh xèo giòn rụm, bò bía ngọt ngào, hay chè ba màu mát lành, phản ánh sự phong phú của Nam Bộ.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <img src="../img/trangchu/miennam/chonoi.jfif" class="card-img-top" alt="Chợ nổi">
+                        <div class="card-body">
+                            <h4 class="card-title">Tinh thần sông nước</h4>
+                            <p class="card-text">
+                                Món ăn miền Nam gắn liền với chợ nổi, ghe thuyền, và lối sống chan hòa. Từ tô hủ tiếu trên ghe đến đĩa gỏi sầu đâu bên bờ sông, ẩm thực Nam Bộ là bức tranh sống động của vùng sông nước.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dishes Section -->
+    <section id="dishes" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Món ngon Nam Bộ</h2>
+            <div class="text-center mb-4">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="river">Món sông nước</button>
+                <button class="filter-btn" data-filter="urban">Món phố thị</button>
+                <button class="filter-btn" data-filter="festival">Món lễ hội</button>
+            </div>
+            <div id="dishCarousel" class="carousel slide" data-bs-ride="false" data-bs-interval="false">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row row-cols-1 row-cols-md-3 g-4 dish-grid">
+                            <div class="col dish river">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/banhxeo.jfif" class="card-img-top" alt="Bánh Xèo Cần Thơ">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Bánh Xèo Cần Thơ</h5>
+                                        <p class="card-text">Bánh xèo giòn rụm, nhân tôm, thịt, giá đỗ, ăn với rau rừng và nước mắm chua ngọt.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#banhXeoModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col dish river">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/laumam.jfif" class="card-img-top" alt="Lẩu Mắm Châu Đốc">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Lẩu Mắm Châu Đốc</h5>
+                                        <p class="card-text">Lẩu mắm đậm đà, nấu với cá linh, bông điên điển, ăn kèm bún và rau đồng.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#lauMamModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col dish river">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/canuong.jfif" class="card-img-top" alt="Cá Lóc Nướng Trui">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Cá Lóc Nướng Trui Tiền Giang</h5>
+                                        <p class="card-text">Cá lóc nướng trên rơm, gói lá sen, chấm muối ớt hột, đậm chất miền Tây.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#caLocModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row row-cols-1 row-cols-md-3 g-4 dish-grid">
+                            <div class="col dish urban">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/bobia.jfif" class="card-img-top" alt="Bò Bía Sài Gòn">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Bò Bía Sài Gòn</h5>
+                                        <p class="card-text">Bò bía cuốn với tôm khô, rau sống, và nước chấm đậu phộng, món ăn vặt phố thị.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#boBiaModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col dish festival">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/che3mau.jfif" class="card-img-top" alt="Chè Ba Màu">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Chè Ba Màu Sài Gòn</h5>
+                                        <p class="card-text">Chè ngọt mát với đậu đỏ, lá dứa, nước cốt dừa, rực rỡ trong các dịp lễ hội.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#cheBaMauModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col dish river">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/goica.jfif" class="card-img-top" alt="Gỏi Sầu Đâu">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Gỏi Sầu Đâu An Giang</h5>
+                                        <p class="card-text">Gỏi sầu đâu đắng nhẹ, ăn kèm tôm thịt, mang đậm chất Khmer sông nước.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#goiSauDauModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row row-cols-1 row-cols-md-3 g-4 dish-grid">
+                            <div class="col dish urban">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/hutieu.jfif" class="card-img-top" alt="Hủ Tiếu Nam Vang">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Hủ Tiếu Nam Vang Sài Gòn</h5>
+                                        <p class="card-text">Hủ tiếu nước lèo ngọt thanh, topping tôm, gan, thịt heo, đặc trưng phố thị.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#huTieuModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col dish festival">
+                                <div class="card">
+                                    <img src="../img/trangchu/miennam/banhbo.jfif" class="card-img-top" alt="Bánh Bò Thốt Nốt">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Bánh Bò Thốt Nốt An Giang</h5>
+                                        <p class="card-text">Bánh bò ngọt thơm, làm từ đường thốt nốt, món ngon lễ hội miền Tây.</p>
+                                        <button class="btn btn-primary text-white" data-bs-toggle="modal" data-bs-target="#banhBoModal">Khám phá</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#dishCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#dishCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Bánh Xèo Cần Thơ -->
+        <div class="modal fade" id="banhXeoModal" tabindex="-1" aria-labelledby="banhXeoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="banhXeoModalLabel">Bánh Xèo Cần Thơ</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label=Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/banhxeo.jfif" class="img-fluid mb-3 rounded" alt="Bánh Xèo Cần Thơ">
+                        <p>Bánh xèo giòn rụm, vàng ươm, nhân tôm, thịt, giá đỗ, ăn kèm rau rừng và nước mắm chua ngọt, là món ăn đặc trưng của miền Tây.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Bột gạo: 500g</li>
+                            <li>Nước cốt dừa: 200ml</li>
+                            <li>Tôm, thịt heo: 300g</li>
+                            <li>Giá đỗ, rau rừng, nước mắm</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Pha bột gạo với nước cốt dừa, nghệ, và muối. <br>2. Chiên bánh trên chảo nóng với tôm, thịt, giá đỗ. <br>3. Gấp bánh, ăn kèm rau rừng và nước mắm chua ngọt.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Chiên bánh trên chảo gang để giòn lâu. Thêm chút bia vào bột để bánh xốp hơn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Lẩu Mắm Châu Đốc -->
+        <div class="modal fade" id="lauMamModal" tabindex="-1" aria-labelledby="lauMamModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="lauMamModalLabel">Lẩu Mắm Châu Đốc</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/laumam.jfif" class="img-fluid mb-3 rounded" alt="Lẩu Mắm Châu Đốc">
+                        <p>Lẩu mắm đậm đà, nấu với cá linh, bông điên điển, ăn kèm bún và rau đồng, mang hương vị sông nước miền Tây.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Mắm cá linh: 200g</li>
+                            <li>Cá linh, bông điên điển</li>
+                            <li>Bún, rau đồng, cà tím</li>
+                            <li>Nước dừa, sả, tỏi</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Nấu mắm với nước dừa và sả cho thơm. <br>2. Thêm cá linh, bông điên điển, cà tím. <br>3. Ăn kèm bún và rau đồng.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Lọc mắm kỹ để nước lẩu trong. Thêm bông điên điển vào cuối để giữ độ tươi.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Cá Lóc Nướng Trui -->
+        <div class="modal fade" id="caLocModal" tabindex="-1" aria-labelledby="caLocModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="caLocModalLabel">Cá Lóc Nướng Trui Tiền Giang</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/canuong.jfif" class="img-fluid mb-3 rounded" alt="Cá Lóc Nướng Trui">
+                        <p>Cá lóc nướng trên rơm, gói lá sen, chấm muối ớt hột, mang đậm chất dân dã miền Tây.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Cá lóc: 1 con (khoảng 1kg)</li>
+                            <li>Lá sen: 2-3 lá</li>
+                            <li>Muối ớt hột, rau sống</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Làm sạch cá, xiên que tre. <br>2. Nướng trên rơm đến khi vàng. <br>3. Gói lá sen, chấm muối ớt hột.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Nướng cá trên rơm để có mùi thơm đặc trưng. Dùng muối ớt hột giã tay để tăng vị cay.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Bò Bía Sài Gòn -->
+        <div class="modal fade" id="boBiaModal" tabindex="-1" aria-labelledby="boBiaModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="boBiaModalLabel">Bò Bía Sài Gòn</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/bobia.jfif" class="img-fluid mb-3 rounded" alt="Bò Bía Sài Gòn">
+                        <p>Bò bía cuốn với tôm khô, rau sống, và nước chấm đậu phộng, là món ăn vặt quen thuộc ở Sài Gòn.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Bánh tráng: 10 lá</li>
+                            <li>Tôm khô, rau sống: 200g</li>
+                            <li>Đậu phộng, nước mắm</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Chuẩn bị tôm khô, rau sống, trứng chiên. <br>2. Cuốn với bánh tráng. <br>3. Chấm nước đậu phộng.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Ngâm bánh tráng trong nước ấm để dễ cuốn. Tự rang đậu phộng để nước chấm thơm hơn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Chè Ba Màu -->
+        <div class="modal fade" id="cheBaMauModal" tabindex="-1" aria-labelledby="cheBaMauModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="cheBaMauModalLabel">Chè Ba Màu Sài Gòn</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/che3mau.jfif" class="img-fluid mb-3 rounded" alt="Chè Ba Màu">
+                        <p>Chè ngọt mát với đậu đỏ, lá dứa, nước cốt dừa, rực rỡ trong các dịp lễ hội ở Sài Gòn.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Đậu đỏ: 200g</li>
+                            <li>Lá dứa, nước cốt dừa: 200ml</li>
+                            <li>Đường thốt nốt, đá bào</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Nấu đậu đỏ chín mềm, làm thạch lá dứa. <br>2. Trộn với nước cốt dừa và đường thốt nốt. <br>3. Thêm đá bào, thưởng thức.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Dùng nước cốt dừa tươi để chè thơm. Thêm ít muối vào đậu đỏ để tăng vị ngọt.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Gỏi Sầu Đâu -->
+        <div class="modal fade" id="goiSauDauModal" tabindex="-1" aria-labelledby="goiSauDauModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="goiSauDauModalLabel">Gỏi Sầu Đâu An Giang</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/goica.jfif" class="img-fluid mb-3 rounded" alt="Gỏi Sầu Đâu">
+                        <p>Gỏi sầu đâu đắng nhẹ, ăn kèm tôm thịt, mang đậm chất Khmer, là món đặc sản sông nước An Giang.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Lá sầu đâu: 200g</li>
+                            <li>Tôm, thịt heo: 200g</li>
+                            <li>Dưa leo, nước mắm, ớt</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Rửa lá sầu đâu, trụng sơ. <br>2. Luộc tôm, thịt, thái lát. <br>3. Trộn gỏi với nước mắm chua ngọt, thêm dưa leo.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Trụng lá sầu đâu nhanh để giảm đắng. Thêm ớt tươi để tăng vị cay nồng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Hủ Tiếu Nam Vang -->
+        <div class="modal fade" id="huTieuModal" tabindex="-1" aria-labelledby="huTieuModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="huTieuModalLabel">Hủ Tiếu Nam Vang Sài Gòn</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/hutieu.jfif" class="img-fluid mb-3 rounded" alt="Hủ Tiếu Nam Vang">
+                        <p>Hủ tiếu nước lèo ngọt thanh, topping tôm, gan, thịt heo, là món ăn phố thị quen thuộc ở Sài Gòn.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Hủ tiếu: 500g</li>
+                            <li>Tôm, gan, thịt heo: 300g</li>
+                            <li>Xương heo, nước mắm, hẹ</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Ninh xương heo làm nước lèo. <br>2. Luộc hủ tiếu, thêm tôm, gan, thịt. <br>3. Chan nước lèo, rắc hẹ.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Ninh nước lèo với củ cải để ngọt thanh. Trụng hủ tiếu nhanh để giữ độ dai.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Bánh Bò Thốt Nốt -->
+        <div class="modal fade" id="banhBoModal" tabindex="-1" aria-labelledby="banhBoModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="banhBoModalLabel">Bánh Bò Thốt Nốt An Giang</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/miennam/banhbo.jfif" class="img-fluid mb-3 rounded" alt="Bánh Bò Thốt Nốt">
+                        <p>Bánh bò ngọt thơm, làm từ đường thốt nốt, là món ngon lễ hội đặc trưng của miền Tây.</p>
+                        <h6>Nguyên liệu chính:</h6>
+                        <ul>
+                            <li>Bột gạo: 500g</li>
+                            <li>Đường thốt nốt: 200g</li>
+                            <li>Nước cốt dừa, men nở</li>
+                        </ul>
+                        <h6>Cách làm:</h6>
+                        <p>1. Pha bột gạo với đường thốt nốt, nước cốt dừa, men nở. <br>2. Để bột nghỉ 4-6 giờ. <br>3. Hấp bánh trong khuôn.</p>
+                        <h6>Mẹo:</h6>
+                        <p>Dùng đường thốt nốt nguyên chất để bánh thơm. Hấp ở lửa vừa để bánh nở đều.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Meal Section -->
+    <section id="family-meal" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Cơm nhà Nam Bộ</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 text-center mb-4">
+                    <img src="../img/trangchu/miennam/mamcom.jfif" class="img-fluid rounded meal-image" alt="Mâm cơm Nam Bộ">
+                </div>
+                <div class="col-12">
+                    <div class="row row-cols-1 row-cols-md-3 g-4 meal-grid">
+                        <div class="col meal-item">
+                            <div class="card h-100">
+                                <img src="../img/trangchu/miennam/cakho.jfif" class="card-img-top" alt="Cá Kho Tộ">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Cá Kho Tộ</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col meal-item">
+                            <div class="card h-100">
+                                <img src="../img/trangchu/miennam/canhchua.jfif" class="card-img-top" alt="Canh Chua Cá Lóc">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Canh Chua Cá Lóc</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col meal-item">
+                            <div class="card h-100">
+                                <img src="../img/trangchu/miennam/duamuoi.jfif" class="card-img-top" alt="Dưa Chua Cải">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Dưa Chua Cải</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col meal-item">
+                            <div class="card h-100">
+                                <img src="../img/trangchu/miennam/thitmam.jfif" class="card-img-top" alt="Thịt Luộc Mắm Nêm">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Thịt Luộc Mắm Nêm</h5>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col meal-item">
+                            <div class="card h-100">
+                                <img src="../img/trangchu/miennam/rauxao.jfif" class="card-img-top" alt="Rau Lang Xào Tỏi">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title">Rau Lang Xào Tỏi</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Festival Dishes Section -->
+    <section id="festival-dishes" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Mùa lễ Nam Bộ</h2>
+            <div id="festivalCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="row g-0">
+                                        <div class="col-md-6">
+                                            <img src="../img/trangchu/miennam/banhtet.jfif" class="img-fluid rounded-start" alt="Bánh Tét Tết">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Bánh Tét – Tết</h5>
+                                                <p class="card-text">Bánh tét nhân đậu, thịt, trứng muối, gói lá chuối, ăn kèm dưa món, là món không thể thiếu trên mâm cúng Tết miền Nam.</p>
+                                                <p class="card-text"><small class="text-muted">Chụp bên mâm cúng Tết rực rỡ.</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="row g-0">
+                                        <div class="col-md-6">
+                                            <img src="../img/trangchu/miennam/chetroinuoc.jfif" class="img-fluid rounded-start" alt="Chè Trôi Nước">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Chè Trôi Nước – Rằm tháng Tám</h5>
+                                                <p class="card-text">Chè trôi nước ngọt thanh, nhân đậu xanh, nước cốt dừa, là món tráng miệng đặc trưng trong đêm Rằm tháng Tám.</p>
+                                                <p class="card-text"><small class="text-muted">Hình ảnh lung linh dưới ánh trăng rằm.</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="row g-0">
+                                        <div class="col-md-6">
+                                            <img src="../img/trangchu/miennam/canhchuaca.jfif" class="img-fluid rounded-start" alt="Cá Linh Bông Điên Điển">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Cá Linh Bông Điên Điển – Mùa nước nổi</h5>
+                                                <p class="card-text">Canh hoặc lẩu cá linh bông điên điển, món ăn đặc trưng của mùa nước nổi miền Tây, đậm chất sông nước.</p>
+                                                <p class="card-text"><small class="text-muted">Chụp trên ghe chợ nổi Cái Răng.</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="row g-0">
+                                        <div class="col-md-6">
+                                            <img src="../img/trangchu/miennam/banhlacam.jfif" class="img-fluid rounded-start" alt="Bánh Tét Lá Cẩm">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Bánh Tét Lá Cẩm – Lễ hội Chôl Chnăm Thmây</h5>
+                                                <p class="card-text">Bánh tét lá cẩm, mang màu sắc văn hóa Khmer, là món ăn đặc biệt trong lễ hội Chôl Chnăm Thmây.</p>
+                                                <p class="card-text"><small class="text-muted">Chụp trong không gian lễ hội Khmer rực rỡ.</small></p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#festivalCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#festivalCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culinary Journey Section -->
+    <section id="culinary-journey" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Hành trình ẩm thực Nam Bộ</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Thế kỷ 17</div>
+                        <div class="card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="../img/trangchu/miennam/khaihoang.jfif" class="img-fluid rounded-start" alt="Cảnh khai hoang">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Văn hóa khai hoang</h5>
+                                        <p class="card-text">Ẩm thực miền Nam hình thành từ thời khai hoang, với các món dân dã như cá kho tộ và canh chua cá lóc, gắn bó với đời sống sông nước và đồng ruộng.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Thế kỷ 19</div>
+                        <div class="card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="../img/trangchu/miennam/chonoi.jfif" class="img-fluid rounded-start" alt="Chợ nổi">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Giao thoa văn hóa Khmer và Hoa</h5>
+                                        <p class="card-text">Sự giao thoa với văn hóa Khmer và Hoa tạo nên các món độc đáo như lẩu mắm Châu Đốc và hủ tiếu Nam Vang, mang đậm bản sắc đa văn hóa.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Thế kỷ 20</div>
+                        <div class="card">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="../img/trangchu/miennam/comtam.jfif" class="img-fluid rounded-start" alt="Quán cơm tấm Sài Gòn">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Sài Gòn – Trung tâm ẩm thực</h5>
+                                        <p class="card-text">Sài Gòn trở thành trung tâm ẩm thực với các món nổi tiếng như cơm tấm sườn bì chả và bánh xèo, kết hợp giữa truyền thống và hiện đại.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section id="video-section" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Hương vị Nam Bộ</h2>
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-8">
+                    <div class="video-container">
+                        <video controls class="video-player rounded">
+                            <source src="../img/trangchu/miennam/chonoi.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ video.
+                        </video>
+                        <p class="video-caption text-center mt-3">Lẩu mắm – Linh hồn miền Tây</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed Section -->
+    <section id="instagram-feed" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Nam Bộ qua ống kính</h2>
+            <p class="section-caption text-center mb-4">Thưởng thức Nam Bộ qua từng bức ảnh!</p>
+            <div class="row row-cols-1 row-cols-md-3 g-4 instagram-grid">
+                <div class="col">
+                    <div class="instagram-reel">
+                        <iframe src="https://www.instagram.com/reel/EXAMPLE_BANH_XEO/embed" frameborder="0" allowfullscreen class="reel-iframe"></iframe>
+                        <p class="reel-caption text-center mt-2">Bánh xèo Cần Thơ – Tiếng xèo giòn tan!</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="instagram-reel">
+                        <iframe src="https://www.instagram.com/reel/EXAMPLE_LAU_MAM/embed" frameborder="0" allowfullscreen class="reel-iframe"></iframe>
+                        <p class="reel-caption text-center mt-2">Lẩu mắm Châu Đốc – Linh hồn nơi miền Tây</p>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="instagram-reel">
+                        <iframe src="https://www.instagram.com/reel/EXAMPLE_COM_TAM/embed" frameborder="0" allowfullscreen class="reel-iframe"></iframe>
+                        <p class="reel-caption text-center mt-2">Cơm tấm Sài Gòn – Hương vị phố thị</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Story Section -->
+    <section id="culture-story" class="py-5">
+        <div class="container">
+            <div class="culture-container">
+                <h2 class="section-title">Hồn cốt Nam Bộ</h2>
+                <div class="culture-content">
+                    <p class="lead">Từ những ngày đầu khai hoang trên mảnh đất miền Nam trù phú, ẩm thực Nam Bộ đã hình thành từ sự gắn bó với sông nước và đồng ruộng. Những nồi cá kho tộ thơm lừng bên bờ sông, những tô canh chua cá lóc đậm đà trên ghe chợ nổi, là hiện thân của tinh thần phóng khoáng và sẻ chia.</p>
+                    <p>Qua thế kỷ 19, sự giao thoa văn hóa với người Khmer và Hoa mang đến những món ăn độc đáo như lẩu mắm Châu Đốc hay hủ tiếu Nam Vang, phản ánh sự đa dạng và sáng tạo. Đến thế kỷ 20, Sài Gòn trở thành trung tâm ẩm thực, nơi đĩa cơm tấm sườn bì chả hay tiếng xèo giòn tan của bánh xèo kể những câu chuyện về đất và người Nam Bộ.</p>
+                    <p>Mỗi món ăn không chỉ là hương vị, mà còn là ký ức, là văn hóa, là linh hồn của một vùng đất luôn mở lòng đón nhận và sáng tạo không ngừng.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="section-title">Quán ngon Nam Bộ</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="restaurant-list">
+                        <input type="text" class="restaurant-search-bar mb-3" placeholder="Tìm quán ngon Nam Bộ...">
+                        <div class="list-group restaurant-scroll">
+                            <div class="list-group-item restaurant-item">
+                                <h5>Cơm Tấm Ba Ghiền</h5>
+                                <p>Địa chỉ: 236 Đinh Tiên Hoàng, Quận 1, TP.HCM<br>Đặc trưng: Sườn nướng to bản, thấm gia vị, cơm tấm dẻo thơm.</p>
+                            </div>
+                            <div class="list-group-item restaurant-item">
+                                <h5>Lẩu Mắm Bà Dú</h5>
+                                <p>Địa chỉ: 76/4A Lê Lợi, Quận Ninh Kiều, Cần Thơ<br>Đặc trưng: Lẩu mắm đậm đà, hải sản tươi, rau miền Tây đa dạng.</p>
+                            </div>
+                            <div class="list-group-item restaurant-item">
+                                <h5>Bánh Xèo Mười Xiềm</h5>
+                                <p>Địa chỉ: 207B Hoàng Quốc Việt, Quận Ninh Kiều, Cần Thơ<br>Đặc trưng: Bánh xèo giòn rụm, nhân tôm thịt, ăn kèm rau vườn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div id="map" class="map-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/loadLayout.js"></script>
+    <script src="../js/miennam.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,290 @@
+@font-face {
+    font-family: 'My Font';
+    src: url('../lib/font/1FTV-HF-Gesco.ttf') format('truetype');
+}
+
+body {
+    font-family: 'My Font', serif;
+    background-color: #FFEFD6;
+    margin: 0;
+    text-align: center;
+}
+
+.text-gradient-1 {
+    background: linear-gradient(to bottom, #FFEFD6 0%, rgba(255, 255, 255, .3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-2 {
+    background: linear-gradient(to bottom, rgba(255, 255, 255, .34) 0%, #FFEFD6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+strong.yellow {
+    color: #FCB92C;
+    font-weight: 700;
+}
+
+.fs-5.text-md-start {
+    text-align: justify !important;
+}
+
+/* Header Section */
+div#header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+}
+
+/* Carousel Section */
+div#carouselExampleIndicators.carousel.slide {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+div#carouselExampleIndicators.carousel.slide div.carousel-inner div.carousel-item img {
+    height: 90vh;
+    width: 100vw;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+/* Map Section */
+div.container.mt-1.pt-5 h2.journey-title {
+    color: #0A4D3C;
+}
+
+div.container.mt-1.pt-5 div#map {
+    height: 90vh;
+    width: 100%;
+    border: 2px solid #0A4D3C;
+    z-index: 1;
+}
+
+/* Video Intro Section */
+section.position-relative.overflow-hidden.bg-dark.text-white div.ratio.ratio-16x9 video.w-100.h-100.object-fit-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+section.position-relative.overflow-hidden.bg-dark.text-white div.position-absolute.top-0.start-0.w-100.h-100.d-flex.flex-column.justify-content-center.align-items-center.px-3 {
+    background: rgba(0, 0, 0, .6);
+}
+
+section.position-relative.overflow-hidden.bg-dark.text-white div.position-absolute.top-0.start-0.w-100.h-100.d-flex.flex-column.justify-content-center.align-items-center.px-3 span.d-none.d-md-block.fw-bold.lh-1.text-gradient-1.user-select-none {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(16px, 2.8vh, 22px);
+    letter-spacing: 2px;
+}
+
+section.position-relative.overflow-hidden.bg-dark.text-white div.position-absolute.top-0.start-0.w-100.h-100.d-flex.flex-column.justify-content-center.align-items-center.px-3 div.col-12.col-md-6.my-4 p.fs-5.text-center.text-md-start {
+    text-align: justify !important;
+}
+
+section.position-relative.overflow-hidden.bg-dark.text-white div.position-absolute.top-0.start-0.w-100.h-100.d-flex.flex-column.justify-content-center.align-items-center.px-3 span.d-none.d-md-block.fw-bold.lh-1.text-gradient-2.user-select-none {
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    font-size: clamp(16px, 2.8vh, 22px);
+    letter-spacing: 2px;
+}
+
+/* Vietnam Info Section */
+div.vietnam-con.container.text-center.py-5 h2.vietnam-title.mb-5 {
+    color: #C70E1C;
+}
+
+div.vietnam-con.container.text-center.py-5 div.row.g-4.justify-content-center div.col-12.col-md-6.col-lg-2 div.vncard.h-100 {
+    background-color: #FFEFD6;
+    border: 4px solid #FCB92C;
+    border-radius: 10px;
+    padding: 20px;
+    color: #0A4D3C;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 100%;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+div.vietnam-con.container.text-center.py-5 div.row.g-4.justify-content-center div.col-12.col-md-6.col-lg-2 div.vncard.h-100 h1.count {
+    font-size: 2vw;
+    font-weight: bold;
+    color: #0A4D3C;
+}
+
+div.vietnam-con.container.text-center.py-5 div.row.g-4.justify-content-center div.col-12.col-md-6.col-lg-2 div.vncard.h-100 p.label {
+    font-size: 1.1vw;
+    font-weight: 900;
+    color: #0A4D3C;
+}
+
+div.vietnam-con.container.text-center.py-5 div.row.g-4.justify-content-center div.col-12.col-md-6.col-lg-2 div.vncard.h-100 p.desc {
+    font-size: 1vw;
+    margin-top: auto;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+div.vietnam-con.container.text-center.py-5 div.row.g-4.justify-content-center div.col-12.col-md-6.col-lg-2 div.vncard.image.p-0.h-100 {
+    padding: 0;
+}
+
+div.vietnam-con.container.text-center.py-5 div.row.g-4.justify-content-center div.col-12.col-md-6.col-lg-2 div.vncard.image.p-0.h-100 img.img-fluid.h-100.w-100.rounded {
+    height: 100%;
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* Culinary Regions Section */
+section.amthuc-mien div.container h2.amthuc-title.text-center.mb-5 {
+    color: #0A4D3C;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container {
+    margin-bottom: 2rem;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container div.mien-title {
+    font-size: 2rem;
+    font-weight: bold;
+    text-align: left;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container div.mien-title span.mien-name {
+    text-align: left;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container div.mien-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container div.mien-content strong {
+    color: #0A4D3C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container div.mien-content a.dish-link {
+    color: #C70E1C;
+    text-decoration: none;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container div.mien-content a.dish-link:hover {
+    text-decoration: underline;
+    color: #FCB92C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative img.img-fluid.rounded {
+    border-radius: 10px;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative div.map-region {
+    position: absolute;
+    cursor: pointer;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative div.map-region.region-bac {
+    top: 11%;
+    left: 40.5%;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative div.map-region.region-trung {
+    top: 46%;
+    left: 51.5%;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative div.map-region.region-nam {
+    top: 81%;
+    left: 43.5%;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative div.map-region a.map-pin-link i.map-pin {
+    color: #C70E1C;
+    font-size: 1.5rem;
+    position: absolute;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-5.text-center.position-relative div.map-region:hover a.map-pin-link i.map-pin {
+    opacity: 1;
+    color: red;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container a.btn.btn-outline-danger {
+    color: #C70E1C;
+    border-color: #C70E1C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container a.btn.btn-outline-danger:hover {
+    color: #FFEFD6 !important;
+    background-color: #C70E1C;
+    border-color: #C70E1C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container a.btn.btn-outline-danger.mien-trung {
+    color: #FCB92C;
+    border-color: #FCB92C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container a.btn.btn-outline-danger.mien-trung:hover {
+    color: #FFEFD6 !important;
+    background-color: #FCB92C;
+    border-color: #FCB92C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container a.btn.btn-outline-danger.mien-nam {
+    color: #0A4D3C;
+    border-color: #0A4D3C;
+}
+
+section.amthuc-mien div.container div.row.align-items-center div.col-md-7 div.mien-container a.btn.btn-outline-danger.mien-nam:hover {
+    color: #FFEFD6 !important;
+    background-color: #0A4D3C;
+    border-color: #0A4D3C;
+}
+
+/* Founder Section */
+section.founder-section.py-5 {
+    background-color: burlywood;
+}
+
+section.founder-section.py-5 div.container div.row.align-items-center div.col-md-5.text-center.mb-4.mb-md-0 div.founder-card.mx-auto.p-4 {
+    background: #FFEFD6;
+    border-radius: 15px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+section.founder-section.py-5 div.container div.row.align-items-center div.col-md-5.text-center.mb-4.mb-md-0 div.founder-card.mx-auto.p-4 img.founder-img.mb-3 {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #FCB92C;
+}
+
+section.founder-section.py-5 div.container div.row.align-items-center div.col-md-5.text-center.mb-4.mb-md-0 div.founder-card.mx-auto.p-4 h4.founder-name {
+    font-size: 1.5rem;
+}
+
+section.founder-section.py-5 div.container div.row.align-items-center div.col-md-7 h2.founder-title.mb-4.text-md-start.text-center {
+    color: #C70E1C;
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+section.founder-section.py-5 div.container div.row.align-items-center div.col-md-7 p.text-justify.px-2.px-md-0 {
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}

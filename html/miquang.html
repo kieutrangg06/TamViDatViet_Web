@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mỳ Quảng- Đà Nẵng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Serif:wght@400;700&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/miquang.css">
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <!-- Hero Section -->
+    <section id="hero-section">
+        <div class="hero-slideshow">
+            <div class="hero-slide active"
+                style="background-image: url('../img/trangchu/mientrung/danang/miquang/miquang.jfif');"></div>
+            <div class="hero-slide"
+                style="background-image: url('../img/trangchu/mientrung/danang/miquang/miga.jfif');"></div>
+            <div class="hero-slide"
+                style="background-image: url('../img/trangchu/mientrung/danang/miquang/miech.jfif');"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Mì Quảng</h1>
+            <p class="hero-subtitle">Hồn Quê Trong Từng Sợi Mì</p>
+            <a href="#history" class="cta-button">Thử ngay!</a>
+        </div>
+        <div class="slideshow-controls">
+            <span class="slideshow-dot active" data-slide="0"></span>
+            <span class="slideshow-dot" data-slide="1"></span>
+            <span class="slideshow-dot" data-slide="2"></span>
+        </div>
+
+        <div class="bubble" style="left: 20%; animation-delay: 0s;"></div>
+        <div class="bubble" style="left: 40%; animation-delay: 1s;"></div>
+        <div class="bubble" style="left: 60%; animation-delay: 2s;"></div>
+        <div class="bubble" style="left: 80%; animation-delay: 3s;"></div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history-section">
+        <div class="container">
+            <h2 class="section-title">Mì Quảng – Hành Trình Từ Làng Quê</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-dot" data-bs-toggle="modal" data-bs-target="#modal-1"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-year">Thế Kỷ 16-17</h3>
+                        <p class="timeline-text">Mì Quảng xuất hiện ở Quảng Nam, là món ăn của người dân quê, sử dụng
+                            nguyên liệu sẵn có như gạo, tôm, thịt.</p>
+                        <img src="../img/trangchu/mientrung/danang/miquang/choTK16.jpg" alt="Làng quê thế kỷ 16"
+                            class="timeline-image">
+                        <div class="timeline-popup">Món ăn dân dã từ lúa gạo và sông nước Quảng Nam.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot" data-bs-toggle="modal" data-bs-target="#modal-2"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-year">Thế Kỷ 19</h3>
+                        <p class="timeline-text">Mì Quảng trở thành đặc sản ở các phiên chợ quê, được người dân Đà Nẵng
+                            yêu thích.</p>
+                        <img src="../img/trangchu/mientrung/danang/miquang/choTK19.jfif" alt="Chợ quê thế kỷ 19"
+                            class="timeline-image">
+                        <div class="timeline-popup">Mì Quảng tỏa hương trong các phiên chợ nhộn nhịp.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot" data-bs-toggle="modal" data-bs-target="#modal-3"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-year">Thế Kỷ 20</h3>
+                        <p class="timeline-text">Mì Quảng lan tỏa ra khắp miền Trung, xuất hiện trong các dịp lễ, Tết.
+                        </p>
+                        <img src="../img/trangchu/mientrung/danang/miquang/lehoiTK20.jpg" alt="Lễ hội thế kỷ 20"
+                            class="timeline-image">
+                        <div class="timeline-popup">Mì Quảng góp mặt trong những ngày hội lớn.</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot" data-bs-toggle="modal" data-bs-target="#modal-4"></div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-year">Ngày Nay</h3>
+                        <p class="timeline-text">Mì Quảng trở thành biểu tượng ẩm thực Đà Nẵng, xuất hiện trong các nhà
+                            hàng sang trọng và quán vỉa hè.</p>
+                        <img src="../img/trangchu/mientrung/danang/miquang/miquang.jfif" alt="Quán mì hiện đại"
+                            class="timeline-image">
+                        <div class="timeline-popup">Từ vỉa hè đến nhà hàng, Mì Quảng chinh phục mọi thực khách.</div>
+                    </div>
+                </div>
+            </div>
+            <p class="history-quote">“Mì Quảng không chỉ là món ăn, mà là câu chuyện của đất và người Quảng.” – Một đầu
+                bếp địa phương.</p>
+        </div>
+
+        <div class="modal fade" id="modal-1" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Thế Kỷ 16-17</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/choTK16.jpg" alt="Làng quê thế kỷ 16">
+                        <p>Mì Quảng ra đời ở Quảng Nam, là món ăn dân dã của người dân quê, tận dụng gạo, tôm, thịt từ
+                            sông nước và đồng ruộng. Sợi mì được làm thủ công, mang đậm hương vị quê hương.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-2" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Thế Kỷ 19</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/choTK19.jfif" alt="Chợ quê thế kỷ 19">
+                        <p>Mì Quảng trở thành món ăn quen thuộc ở các phiên chợ quê, được người dân Đà Nẵng yêu thích
+                            nhờ hương vị đậm đà và sự kết hợp độc đáo của rau sống, mắm nêm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-3" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Thế Kỷ 20</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/lehoiTK20.jpg" alt="Lễ hội thế kỷ 20">
+                        <p>Mì Quảng lan tỏa khắp miền Trung, trở thành món ăn không thể thiếu trong các dịp lễ, Tết,
+                            mang theo câu chuyện văn hóa của người dân Quảng Nam – Đà Nẵng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-4" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Ngày Nay</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/miquang.jfif" alt="Quán mì hiện đại">
+                        <p>Mì Quảng trở thành biểu tượng ẩm thực Đà Nẵng, được yêu thích từ quán vỉa hè đến nhà hàng
+                            sang trọng, chinh phục cả thực khách trong nước và quốc tế.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ingredients & Flavor Section -->
+    <section id="ingredients-flavor-section">
+        <div class="container">
+            <h2 class="section-title">Vị Mì Quảng</h2>
+            <p class="section-description">Khám phá sự hòa quyện độc đáo của nguyên liệu miền Trung, từ lúa thơm đến hải
+                sản tươi ngon, tạo nên hương vị đặc trưng của Mì Quảng.</p>
+
+            <div class="bowl-container">
+                <div class="bowl-3d"></div>
+            </div>
+
+            <div class="ingredients-flavor-grid">
+                <div class="item" data-bs-toggle="modal" data-bs-target="#modal-noodles">
+                    <i class="fas fa-utensils item-icon"></i>
+                    <h3 class="item-title">Sợi Mì</h3>
+                    <p class="item-text">Dai mềm, làm từ gạo ngâm kỹ 6-8 giờ, xay mịn, cán mỏng.</p>
+                    <div class="item-tooltip">
+                        <img src="../img/trangchu/mientrung/danang/miquang/soimi.jfif" alt="Sợi mì Quảng">
+                        <p>Sợi mì trắng mịn, dai vừa đủ, thấm đẫm hương vị nước dùng và mắm nêm.</p>
+                    </div>
+                </div>
+                <div class="item" data-bs-toggle="modal" data-bs-target="#modal-broth">
+                    <i class="fas fa-bowl-food item-icon"></i>
+                    <h3 class="item-title">Nước Dùng</h3>
+                    <p class="item-text">Đậm đà, chan xâm xấp, nấu từ xương heo, tôm, thịt, nghệ.</p>
+                    <div class="item-tooltip">
+                        <img src="../img/trangchu/mientrung/danang/miquang/nuocdung.jpg" alt="Nước dùng Mì Quảng">
+                        <p>Nước dùng thơm lừng, chỉ vừa đủ để tôn lên topping, mang vị đặc trưng của nghệ.</p>
+                    </div>
+                </div>
+                <div class="item" data-bs-toggle="modal" data-bs-target="#modal-toppings">
+                    <i class="fas fa-leaf item-icon"></i>
+                    <h3 class="item-title">Topping & Rau Sống</h3>
+                    <p class="item-text">Tôm, thịt heo, gà, ếch, kết hợp rau sống tươi mát như húng quế, bắp chuối.</p>
+                    <div class="item-tooltip">
+                        <img src="../img/trangchu/mientrung/danang/miquang/topping.jpg" alt="Topping Mì Quảng">
+                        <p>Sự đa dạng từ tôm tươi, thịt heo đến rau húng, bắp chuối bào, tạo độ giòn và thơm.</p>
+                    </div>
+                </div>
+                <div class="item" data-bs-toggle="modal" data-bs-target="#modal-sauce">
+                    <i class="fas fa-pepper-hot item-icon"></i>
+                    <h3 class="item-title">Mắm Nêm</h3>
+                    <p class="item-text">Cay nồng, pha với tỏi, ớt, chanh, là linh hồn của món ăn.</p>
+                    <div class="item-tooltip">
+                        <img src="../img/trangchu/mientrung/danang/miquang/mam.jfif" alt="Mắm nêm Mì Quảng">
+                        <p>Mắm nêm cay nồng, đánh thức mọi giác quan, tạo điểm nhấn không thể thiếu.</p>
+                    </div>
+                </div>
+                <div class="item" data-bs-toggle="modal" data-bs-target="#modal-extras">
+                    <i class="fas fa-cookie item-icon"></i>
+                    <h3 class="item-title">Đậu Phộng & Bánh Tráng</h3>
+                    <p class="item-text">Đậu phộng rang và bánh tráng nướng tạo độ giòn, béo ngậy.</p>
+                    <div class="item-tooltip">
+                        <img src="../img/trangchu/mientrung/danang/miquang/banhtrang.jpg" alt="Đậu phộng, bánh tráng">
+                        <p>Đậu phộng rang và bánh tráng nướng thêm kết cấu giòn tan và vị béo thơm.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="comparison-text">Không giống phở với nước dùng ngập tô hay bún bò đậm vị cay, Mì Quảng chỉ cần
+                chút nước lèo để tôn lên sợi mì và topping, mang đến sự tinh tế và cân bằng.</p>
+
+            <p class="flavor-quote">“Một tô Mì Quảng ngon là khi bạn cảm nhận được sự cân bằng giữa cay, béo, thơm, và
+                giòn.” – Một thực khách.</p>
+
+            <div class="rice-grain" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="rice-grain" style="left: 30%; animation-delay: 1s;"></div>
+            <div class="rice-grain" style="left: 50%; animation-delay: 2s;"></div>
+            <div class="rice-grain" style="left: 70%; animation-delay: 3s;"></div>
+            <div class="rice-grain" style="left: 90%; animation-delay: 4s;"></div>
+        </div>
+
+        <!-- Modals -->
+        <div class="modal fade" id="modal-noodles" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Sợi Mì</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/soimi.jfif" alt="Sợi mì Quảng">
+                        <p>Sợi mì Mì Quảng được làm từ gạo ngâm kỹ 6-8 giờ, xay mịn, cán mỏng và cắt thành sợi. Độ dai
+                            mềm đặc trưng giúp sợi mì thấm đều hương vị nước dùng và mắm nêm.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-broth" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Nước Dùng</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/nuocdung.jpg" alt="Nước dùng Mì Quảng">
+                        <p>Nước dùng Mì Quảng đậm đà, chỉ chan xâm xấp, được nấu từ xương heo, tôm, thịt và bột nghệ,
+                            tạo nên hương vị thơm lừng, không quá ngập mà vẫn đủ để tôn lên topping.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-toppings" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Topping & Rau Sống</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/topping.jpg" alt="Topping Mì Quảng">
+                        <p>Topping Mì Quảng đa dạng với tôm tươi, thịt heo, gà, hoặc ếch, kết hợp cùng rau sống tươi mát
+                            như húng quế, xà lách, bắp chuối bào, tạo nên sự phong phú và hấp dẫn.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-sauce" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Mắm Nêm</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/mam.jfif" alt="Mắm nêm Mì Quảng">
+                        <p>Mắm nêm cay nồng, pha với tỏi, ớt, và chanh, là linh hồn của Mì Quảng, mang đến vị đậm đà và
+                            kích thích mọi giác quan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-extras" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Đậu Phộng & Bánh Tráng</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/banhtrang.jpg" alt="Đậu phộng, bánh tráng">
+                        <p>Đậu phộng rang và bánh tráng nướng thêm độ giòn, béo ngậy, tạo nên kết cấu hoàn hảo cho tô Mì
+                            Quảng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Village Section -->
+    <section id="village-section">
+        <div class="container">
+            <h2 class="section-title">Làng Nghề – Cội Nguồn Hương Vị</h2>
+            </p>
+
+            <div id="villageCarousel" class="carousel slide village-carousel" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active" data-bs-toggle="modal" data-bs-target="#modal-cam-le">
+                        <img src="../img/trangchu/mientrung/danang/miquang/CamLe.jpg" alt="Làng Cẩm Lệ">
+                        <div class="carousel-caption">
+                            <h3>Làng Cẩm Lệ, Đà Nẵng</h3>
+                            <p>Nổi tiếng với cách ngâm gạo và xay bột thủ công, tạo nên sợi mì mềm dai đặc trưng.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-toggle="modal" data-bs-target="#modal-my-thuy">
+                        <img src="../img/trangchu/mientrung/danang/miquang/MyThuy.jfif" alt="Làng Mỹ Thủy">
+                        <div class="carousel-caption">
+                            <h3>Làng Mỹ Thủy, Quảng Nam</h3>
+                            <p>Bí quyết làm sợi mì trắng mịn, dai ngon, được truyền qua nhiều thế hệ.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item" data-bs-toggle="modal" data-bs-target="#modal-process">
+                        <img src="../img/trangchu/mientrung/danang/miquang/quytrinh.jpg" alt="Quy trình làm mì">
+                        <div class="carousel-caption">
+                            <h3>Quy Trình Làm Mì</h3>
+                            <p>Từ chọn gạo, ngâm nước, xay bột, đến cán sợi mì – mỗi bước đều chứa đựng tâm huyết.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#villageCarousel"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#villageCarousel"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+
+            <p class="village-quote">“Mỗi sợi mì là tâm huyết của người dân quê, mang cả hương đồng gió nội.”</p>
+        </div>
+
+        <div class="modal fade" id="modal-cam-le" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Làng Cẩm Lệ, Đà Nẵng</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <video controls>
+                            <source src="../img/trangchu/mientrung/danang/miquang/CamLe.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ video.
+                        </video>
+                        <p>Làng Cẩm Lệ nổi tiếng với kỹ thuật ngâm gạo và xay bột thủ công, tạo ra sợi mì Quảng mềm dai,
+                            thấm vị. Người dân nơi đây vẫn giữ gìn phương pháp truyền thống qua bao thế hệ.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-my-thuy" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Làng Mỹ Thủy, Quảng Nam</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <video controls>
+                            <source src="../img/trangchu/mientrung/danang/miquang/CamLe.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ video.
+                        </video>
+                        <p>Làng Mỹ Thủy gìn giữ bí quyết làm sợi mì trắng mịn, dai ngon, với quy trình tỉ mỉ từ chọn gạo
+                            đến cán sợi, mang đậm hồn quê Quảng Nam.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-process" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Quy Trình Làm Mì</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <video controls>
+                            <source src="../img/trangchu/mientrung/danang/miquang/LamMi.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ video.
+                        </video>
+                        <p>Quy trình làm sợi mì Quảng bắt đầu từ chọn gạo thơm, ngâm nước 6-8 giờ, xay bột bằng cối đá,
+                            đến cán và cắt sợi mì – mỗi bước đều chứa đựng tâm huyết của nghệ nhân.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recipe Section -->
+    <section id="recipe-section">
+        <div class="container">
+            <h2 class="section-title">Mì Quảng Chuẩn Vị</h2>
+            <p class="section-description">Hướng dẫn làm Mì Quảng tại nhà, từ sợi mì đến nước dùng thơm ngon.</p>
+
+            <div class="recipe-timeline">
+                <div class="timeline-item" data-bs-toggle="modal" data-bs-target="#modal-step1">
+                    <div class="timeline-step">1</div>
+                    <i class="fas fa-mortar-pestle timeline-icon"></i>
+                    <h3 class="timeline-title">Chuẩn Bị Sợi Mì</h3>
+                    <p class="timeline-text">Ngâm gạo, xay bột, cán mì, cắt sợi.</p>
+                </div>
+                <div class="timeline-item" data-bs-toggle="modal" data-bs-target="#modal-step2">
+                    <div class="timeline-step">2</div>
+                    <i class="fas fa-fire-burner timeline-icon"></i>
+                    <h3 class="timeline-title">Nấu Nước Dùng</h3>
+                    <p class="timeline-text">Nấu nước xương heo, thêm tôm, thịt, nghệ.</p>
+                </div>
+                <div class="timeline-item" data-bs-toggle="modal" data-bs-target="#modal-step3">
+                    <div class="timeline-step">3</div>
+                    <i class="fas fa-carrot timeline-icon"></i>
+                    <h3 class="timeline-title">Chuẩn Bị Topping</h3>
+                    <p class="timeline-text">Luộc thịt, rang đậu phộng, thái rau sống.</p>
+                </div>
+                <div class="timeline-item" data-bs-toggle="modal" data-bs-target="#modal-step4">
+                    <div class="timeline-step">4</div>
+                    <i class="fas fa-pepper-hot timeline-icon"></i>
+                    <h3 class="timeline-title">Pha Mắm Nêm</h3>
+                    <p class="timeline-text">Kết hợp mắm, tỏi, ớt, chanh.</p>
+                </div>
+                <div class="timeline-item" data-bs-toggle="modal" data-bs-target="#modal-step5">
+                    <div class="timeline-step">5</div>
+                    <i class="fas fa-utensils timeline-icon"></i>
+                    <h3 class="timeline-title">Trình Bày & Thưởng Thức</h3>
+                    <p class="timeline-text">Sắp xếp topping, chan nước dùng, ăn kèm bánh tráng.</p>
+                </div>
+            </div>
+
+            <div class="smoke" style="left: 20%; animation-delay: 0s;"></div>
+            <div class="smoke" style="left: 40%; animation-delay: 1s;"></div>
+            <div class="smoke" style="left: 60%; animation-delay: 2s;"></div>
+            <div class="smoke" style="left: 80%; animation-delay: 3s;"></div>
+        </div>
+
+        <div class="modal fade" id="modal-step1" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bước 1: Chuẩn Bị Sợi Mì</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <video controls>
+                            <source src="../img/trangchu/mientrung/danang/miquang/LamMi.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ video.
+                        </video>
+                        <p>Ngâm gạo thơm 6-8 giờ, xay thành bột mịn bằng cối đá, trộn với nước, cán mỏng và cắt thành
+                            sợi mì dai mềm.</p>
+                        <ul>
+                            <li>Nguyên liệu: 1kg gạo thơm, nước sạch.</li>
+                            <li>Dụng cụ: Cối xay, khuôn cán mì.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-step2" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bước 2: Nấu Nước Dùng</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <video controls>
+                            <source src="../img/trangchu/mientrung/danang/miquang/naumy.mp4" type="video/mp4">
+                            Trình duyệt của bạn không hỗ trợ video.
+                        </video>
+                        <p>Nấu xương heo trong 2 giờ, thêm tôm, thịt heo, bột nghệ, hành tím để tạo nước dùng đậm đà,
+                            thơm lừng.</p>
+                        <ul>
+                            <li>Nguyên liệu: 500g xương heo, 200g tôm, 200g thịt heo, 1 thìa bột nghệ, hành tím.</li>
+                            <li>Dụng cụ: Nồi lớn, muôi.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-step3" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bước 3: Chuẩn Bị Topping</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/topping.jpg" alt="Chuẩn bị topping">
+                        <p>Luộc thịt heo, thái mỏng; rang đậu phộng vàng giòn; thái rau sống gồm húng quế, xà lách, bắp
+                            chuối bào.</p>
+                        <ul>
+                            <li>Nguyên liệu: 200g thịt heo, 100g đậu phộng, rau sống (húng, xà lách, bắp chuối).</li>
+                            <li>Dụng cụ: Chảo, dao, thớt.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-step4" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bước 4: Pha Mắm Nêm</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang/mam.jfif" alt="Pha mắm nêm">
+                        <p>Pha mắm nêm nguyên chất với tỏi băm, ớt tươi, nước cốt chanh, đường để tạo vị cay nồng, đậm
+                            đà.</p>
+                        <ul>
+                            <li>Nguyên liệu: 3 thìa mắm nêm, 1 thìa tỏi băm, 1 quả ớt, 1 thìa nước cốt chanh, 1 thìa
+                                đường.</li>
+                            <li>Dụng cụ: Bát, muỗng.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="modal-step5" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Bước 5: Trình Bày & Thưởng Thức</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="../img/trangchu/mientrung/danang/miquang.jfif" alt="Trình bày Mì Quảng">
+                        <p>Sắp xếp sợi mì, topping, rau sống vào tô, chan nước dùng xâm xấp, rắc đậu phộng, ăn kèm bánh
+                            tráng nướng.</p>
+                        <ul>
+                            <li>Nguyên liệu: Sợi mì, topping đã chuẩn bị, bánh tráng nướng.</li>
+                            <li>Dụng cụ: Tô, muỗng, đũa.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section id="restaurants-section">
+        <div class="container">
+            <h2 class="section-title">Quán Ngon</h2>
+            <p class="section-description">Khám phá những quán Mì Quảng chuẩn vị tại Đà Nẵng, từ bình dân đến cao cấp,
+                với bản đồ tương tác và thông tin chi tiết.</p>
+
+            <div id="map"></div>
+
+            <div class="filter-group">
+                <button class="filter-btn" data-filter="price" data-value="budget">Bình dân (<50k)< /button>
+                        <button class="filter-btn" data-filter="price" data-value="midrange">Trung cấp
+                            (50k-100k)</button>
+                        <button class="filter-btn" data-filter="price" data-value="premium">Cao cấp (>100k)</button>
+                        <button class="filter-btn" data-filter="type" data-value="tôm thịt">Tôm thịt</button>
+                        <button class="filter-btn" data-filter="type" data-value="gà">Gà</button>
+                        <button class="filter-btn" data-filter="type" data-value="ếch">Ếch</button>
+                        <button class="filter-btn" data-filter="type" data-value="cá lóc">Cá lóc</button>
+                        <button class="filter-btn" data-filter="area" data-value="Hải Châu">Hải Châu</button>
+                        <button class="filter-btn" data-filter="area" data-value="Sơn Trà">Sơn Trà</button>
+                        <button class="filter-btn" data-filter="area" data-value="Ngũ Hành Sơn">Ngũ Hành Sơn</button>
+                        <button class="filter-btn" onclick="findNearby()">Tìm gần tôi</button>
+            </div>
+
+            <div class="row" id="restaurant-list">
+                <div class="col-md-4 restaurant-card" data-price="budget" data-type="tôm thịt" data-area="Hải Châu"
+                    data-lat="16.0678" data-lng="108.2234">
+                    <img src="../img/trangchu/mientrung/danang/miquang/miquang.jfif" alt="Mì Quảng Bà Mua"
+                        class="restaurant-img">
+                    <h3 class="restaurant-title">Quán Bà Mua</h3>
+                    <p class="restaurant-info"><i class="fas fa-map-marker-alt"></i> 123 Lê Duẩn, Hải Châu, Đà Nẵng</p>
+                    <p class="restaurant-info"><i class="fas fa-clock"></i> 6:00 - 22:00</p>
+                    <p class="restaurant-info"><i class="fas fa-phone"></i> 0905 123 456</p>
+                    <p class="restaurant-info"><i class="fas fa-money-bill"></i> 30,000 - 50,000 VNĐ</p>
+                    <p class="restaurant-info restaurant-rating"><i class="fas fa-star"></i> 4.5/5</p>
+                    <p class="restaurant-quote">“Tô mì Quảng ở Bà Mua làm tôi nhớ mãi hương vị quê nhà!” – Một du khách
+                    </p>
+                    <button class="btn btn-map" onclick="flyToRestaurant(16.0678, 108.2234)">Xem trên bản đồ</button>
+                    <button class="btn btn-book">Đặt bàn</button>
+                </div>
+                <div class="col-md-4 restaurant-card" data-price="budget" data-type="ếch" data-area="Hải Châu"
+                    data-lat="16.0712" data-lng="108.2245">
+                    <img src="../img/trangchu/mientrung/danang/miquang/miquang.jfif" alt="Mì Quảng Anh Nam"
+                        class="restaurant-img">
+                    <h3 class="restaurant-title">Quán Anh Nam</h3>
+                    <p class="restaurant-info"><i class="fas fa-map-marker-alt"></i> 27 Trần Phú, Chợ Hàn, Hải Châu, Đà
+                        Nẵng</p>
+                    <p class="restaurant-info"><i class="fas fa-clock"></i> 7:00 - 21:00</p>
+                    <p class="restaurant-info"><i class="fas fa-phone"></i> 0912 789 012</p>
+                    <p class="restaurant-info"><i class="fas fa-money-bill"></i> 40,000 - 60,000 VNĐ</p>
+                    <p class="restaurant-info restaurant-rating"><i class="fas fa-star"></i> 4.8/5</p>
+                    <p class="restaurant-quote">“Mì Quảng ếch ở đây đậm đà, lạ miệng, rất đáng thử!” – Một thực khách
+                    </p>
+                    <button class="btn btn-map" onclick="flyToRestaurant(16.0712, 108.2245)">Xem trên bản đồ</button>
+                    <button class="btn btn-book">Đặt bàn</button>
+                </div>
+                <div class="col-md-4 restaurant-card" data-price="budget" data-type="tôm thịt" data-area="Hải Châu"
+                    data-lat="16.0605" data-lng="108.2210">
+                    <img src="../img/trangchu/mientrung/danang/miquang/miquang.jfif" alt="Mì Quảng Cô Hạnh"
+                        class="restaurant-img">
+                    <h3 class="restaurant-title">Quán Cô Hạnh</h3>
+                    <p class="restaurant-info"><i class="fas fa-map-marker-alt"></i> 78 Nguyễn Văn Linh, Hải Châu, Đà
+                        Nẵng</p>
+                    <p class="restaurant-info"><i class="fas fa-clock"></i> 6:30 - 20:30</p>
+                    <p class="restaurant-info"><i class="fas fa-phone"></i> 0935 456 789</p>
+                    <p class="restaurant-info"><i class="fas fa-money-bill"></i> 25,000 - 45,000 VNĐ</p>
+                    <p class="restaurant-info restaurant-rating"><i class="fas fa-star"></i> 4.2/5</p>
+                    <p class="restaurant-quote">“Không gian vỉa hè thân thiện, tô mì đầy ụ, giá siêu hợp lý!” – Một
+                        khách địa phương</p>
+                    <button class="btn btn-map" onclick="flyToRestaurant(16.0605, 108.2210)">Xem trên bản đồ</button>
+                    <button class="btn btn-book">Đặt bàn</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Section -->
+    <section id="share-section">
+        <div class="container">
+            <h2 class="section-title">Review Mì Quảng</h2>
+            <p class="section-description">Chia sẻ tô mì Quảng yêu thích của bạn, để cả thế giới biết đến món ngon Đà
+                Nẵng!</p>
+
+            <button class="share-btn" data-bs-toggle="modal" data-bs-target="#shareModal">Chia sẻ trải nghiệm của
+                bạn</button>
+
+            <div class="photo-grid" id="photo-grid">
+                <div class="photo-item">
+                    <img src="../img/trangchu/mientrung/danang/miquang/miquang.jfif" alt="Mì Quảng tôm thịt">
+                    <div class="photo-caption">@foodie_vn: Mì Quảng tôm thịt ở chợ Cồn ngon quên lối về!</div>
+                    <i class="fas fa-heart photo-like"></i>
+                </div>
+                <div class="photo-item">
+                    <img src="../img/trangchu/mientrung/danang/miquang/miech.jfif" alt="Mì Quảng ếch">
+                    <div class="photo-caption">@travel_taste: Mì Quảng ếch ở Anh Nam, đậm đà khó cưỡng!</div>
+                    <i class="fas fa-heart photo-like"></i>
+                </div>
+                <div class="photo-item">
+                    <img src="../img/trangchu/mientrung/danang/miquang/miga.jfif" alt="Mì Quảng gà">
+                    <div class="photo-caption">@danang_eats: Mì Quảng gà Bà Mua, thơm lừng cả góc phố!</div>
+                    <i class="fas fa-heart photo-like"></i>
+                </div>
+            </div>
+
+            <div class="peanut" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="peanut" style="left: 30%; animation-delay: 1s;"></div>
+            <div class="peanut" style="left: 50%; animation-delay: 2s;"></div>
+            <div class="peanut" style="left: 70%; animation-delay: 3s;"></div>
+            <div class="peanut" style="left: 90%; animation-delay: 4s;"></div>
+        </div>
+
+        <div class="modal fade" id="shareModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Chia Sẻ Tô Mì Quảng Của Bạn</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <i class="fas fa-bowl-food"></i>
+                        <form id="shareForm">
+                            <input type="text" id="instagram" placeholder="Tên Instagram" required>
+                            <input type="text" id="restaurant" placeholder="Tên quán" required>
+                            <textarea id="description" placeholder="Mô tả trải nghiệm của bạn" rows="4"
+                                required></textarea>
+                            <input type="file" id="photo" accept="image/*" required>
+                            <button type="submit" class="submit-btn">Gửi</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events-section">
+        <div class="container">
+            <h2 class="section-title">Sự Kiện & Lễ Hội Mì Quảng</h2>
+            <p class="section-description">Khám phá các sự kiện ẩm thực đặc sắc liên quan đến Mì Quảng tại Đà Nẵng!</p>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Tất cả</button>
+                <button class="filter-btn" data-filter="month-3">Tháng 3</button>
+                <button class="filter-btn" data-filter="month-5">Tháng 5</button>
+                <button class="filter-btn" data-filter="month-10">Tháng 10</button>
+                <button class="filter-btn" data-filter="festival">Lễ hội</button>
+                <button class="filter-btn" data-filter="workshop">Workshop</button>
+                <button class="filter-btn" data-filter="contest">Cuộc thi</button>
+            </div>
+
+            <div class="event-carousel" id="event-carousel">
+                <div class="event-card" data-month="month-5" data-type="festival">
+                    <img src="../img/trangchu/mientrung/danang/miquang/lehoimiquang.jfif" alt="Lễ hội Mì Quảng 2025">
+                    <div class="event-card-body">
+                        <h3 class="event-card-title">Lễ hội Mì Quảng 2025</h3>
+                        <p class="event-card-text">
+                            <strong>Ngày:</strong> 7-8/5/2025<br>
+                            <strong>Địa điểm:</strong> Công viên Biển Đông, Đà Nẵng<br>
+                            <strong>Mô tả:</strong> Tham gia lễ hội với các gian hàng mì Quảng từ các quán nổi tiếng,
+                            thi nấu ăn, và biểu diễn nghệ thuật dân gian.<br>
+                            <a href="https://danangfantasticity.com" target="_blank">Đăng ký tham gia</a>
+                        </p>
+                        <button class="calendar-btn"
+                            onclick="addToCalendar('Lễ hội Mì Quảng 2025', '2025-05-07T09:00:00', '2025-05-08T22:00:00', 'Công viên Biển Đông, Đà Nẵng', 'Tham gia lễ hội với các gian hàng mì Quảng từ các quán nổi tiếng, thi nấu ăn, và biểu diễn nghệ thuật dân gian.')">Thêm
+                            vào lịch</button>
+                    </div>
+                </div>
+                <div class="event-card" data-month="month-3" data-type="workshop">
+                    <img src="../img/trangchu/mientrung/danang/miquang/workshop.jpg" alt="Workshop Làm Mì Quảng">
+                    <div class="event-card-body">
+                        <h3 class="event-card-title">Workshop Làm Mì Quảng</h3>
+                        <p class="event-card-text">
+                            <strong>Ngày:</strong> 15/3/2025<br>
+                            <strong>Địa điểm:</strong> Helio Center, Đà Nẵng<br>
+                            <strong>Mô tả:</strong> Học cách làm sợi mì Quảng thủ công từ các nghệ nhân, trải nghiệm pha
+                            nước dùng chuẩn vị.<br>
+                            <a href="https://helio.vn" target="_blank">Đăng ký tham gia</a>
+                        </p>
+                        <button class="calendar-btn"
+                            onclick="addToCalendar('Workshop Làm Mì Quảng', '2025-03-15T09:00:00', '2025-03-15T12:00:00', 'Helio Center, Đà Nẵng', 'Học cách làm sợi mì Quảng thủ công từ các nghệ nhân, trải nghiệm pha nước dùng chuẩn vị.')">Thêm
+                            vào lịch</button>
+                    </div>
+                </div>
+                <div class="event-card" data-month="month-10" data-type="contest">
+                    <img src="../img/trangchu/mientrung/danang/miquang/lehoimiquang.jfif" alt="Cuộc thi Tô Mì Đẹp Nhất">
+                    <div class="event-card-body">
+                        <h3 class="event-card-title">Cuộc thi Tô Mì Đẹp Nhất</h3>
+                        <p class="event-card-text">
+                            <strong>Ngày:</strong> 20/10/2025<br>
+                            <strong>Địa điểm:</strong> Công viên Biển Đông, Đà Nẵng<br>
+                            <strong>Mô tả:</strong> Trang trí tô mì Quảng và đăng ảnh lên Instagram với hashtag
+                            #MiQuangDepNhat để nhận giải thưởng hấp dẫn.<br>
+                            <a href="https://danangfantasticity.com" target="_blank">Đăng ký tham gia</a>
+                        </p>
+                        <button class="calendar-btn"
+                            onclick="addToCalendar('Cuộc thi Tô Mì Đẹp Nhất', '2025-10-20T10:00:00', '2025-10-20T16:00:00', 'Công viên Biển Đông, Đà Nẵng', 'Trang trí tô mì Quảng và đăng ảnh lên Instagram với hashtag #MiQuangDepNhat để nhận giải thưởng hấp dẫn.')">Thêm
+                            vào lịch</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sparkle" style="left: 10%; top: 20%; animation-delay: 0s;"></div>
+            <div class="sparkle" style="left: 30%; top: 50%; animation-delay: 1s;"></div>
+            <div class="sparkle" style="left: 50%; top: 30%; animation-delay: 2s;"></div>
+            <div class="sparkle" style="left: 70%; top: 60%; animation-delay: 3s;"></div>
+            <div class="sparkle" style="left: 90%; top: 40%; animation-delay: 4s;"></div>
+        </div>
+    </section>
+    
+    <div id="footer"></div>
+
+    <script src="../js/loadLayout.js"></script>
+    <script src="../js/miquang.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

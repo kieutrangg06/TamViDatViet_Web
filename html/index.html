@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tâm Vị Việt</title>
+  <link rel="icon" type="image/x-icon" href="../img/logo.png">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+  <!-- Nút chuyển tiếp -->
+  <div class="overlay">
+    <a href="../html/trangchu.html" class="btn-next">
+      Skip <span>&#8594;</span>
+    </a>
+  </div>
+
+  <!-- Video nền -->
+  <video id="introVideo" class="video-bg" autoplay muted loop playsinline>
+    <source src="../img/intro.mp4" type="video/mp4">
+    Trình duyệt của bạn không hỗ trợ video.
+  </video>
+
+  <!-- Script bật âm thanh khi tương tác -->
+  <script>
+    const video = document.getElementById("introVideo");
+    document.addEventListener("click", () => {
+      video.muted = false;
+      video.play();
+    }, { once: true });
+  </script>
+</body>
+
+</html>

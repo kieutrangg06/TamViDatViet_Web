@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Miền Trung</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="../img/logo.png">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/mientrung.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+    <div id="header"></div>
+
+    <!-- Section: Preloader and Cursor -->
+    <div id="preloader">
+        <div class="preloader-text">Di sản ẩm thực</div>
+    </div>
+    <div class="custom-cursor"></div>
+
+    <div id="progress-bar"></div>
+
+    <!-- Section: Hero -->
+    <section id="hero" class="hero">
+        <video autoplay muted loop>
+            <source src="../img/trangchu/mientrung/chocon.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <div class="hero-text animate-text">
+                <h1>Ẩm thực miền Trung</h1>
+                <p>Hương vị cay nồng, đậm chất đất trời</p>
+            </div>
+            <div class="search-bar">
+                <div class="search-container">
+                    <input type="text" id="citySearch" class="search-input" placeholder="Gõ tỉnh thành...">
+                    <button class="search-btn" onclick="searchCity()"><i class="fas fa-search"></i></button>
+                </div>
+                <div id="suggestions" class="suggestions"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Spice Journey -->
+    <section id="spice-journey" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Hành trình gia vị miền Trung</h2>
+            <p class="text-center mb-4">Khám phá những gia vị làm nên hồn cốt ẩm thực miền Trung – cay nồng, đậm đà, và
+                đầy chất thơ.</p>
+            <div class="spice-menu">
+                <button class="spice-btn active" data-spice="all">Tất cả</button>
+                <button class="spice-btn" data-spice="mam-nem">Mắm nêm</button>
+                <button class="spice-btn" data-spice="ot-rim">Ớt rim</button>
+                <button class="spice-btn" data-spice="sa">Sả</button>
+                <button class="spice-btn" data-spice="nghe">Nghệ</button>
+                <button class="spice-btn" data-spice="tieu-rung">Tiêu rừng</button>
+            </div>
+            <div class="spice-grid">
+                <div class="spice-card" data-spice="mam-nem">
+                    <div class="spice-card-inner">
+                        <div class="spice-card-front">
+                            <img src="../img/trangchu/mientrung/mam.jfif" alt="Mắm nêm">
+                            <h5>Mắm nêm</h5>
+                        </div>
+                        <div class="spice-card-back">
+                            <h5>Mắm nêm</h5>
+                            <p>Linh hồn của món ăn miền Trung, thơm lừng, đậm đà. Dùng trong bún bò Huế, bánh tráng
+                                cuốn.</p>
+                            <p><strong>Nơi sản xuất:</strong> Phú Quốc</p>
+                            <p><strong>Cách dùng:</strong> Pha với tỏi, ớt, đường để chấm hoặc làm nước chấm.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="spice-card" data-spice="ot-rim">
+                    <div class="spice-card-inner">
+                        <div class="spice-card-front">
+                            <img src="../img/trangchu/mientrung/otrim.jfif" alt="Ớt rim">
+                            <h5>Ớt rim</h5>
+                        </div>
+                        <div class="spice-card-back">
+                            <h5>Ớt rim</h5>
+                            <p>Cay nồng, rim với dầu và tỏi, là gia vị không thể thiếu trong mì Quảng, bún cá.</p>
+                            <p><strong>Nơi sản xuất:</strong> Quảng Ngãi</p>
+                            <p><strong>Cách dùng:</strong> Thêm vào món ăn hoặc dùng làm topping.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="spice-card" data-spice="sa">
+                    <div class="spice-card-inner">
+                        <div class="spice-card-front">
+                            <img src="../img/trangchu/mientrung/sa.jfif" alt="Sả">
+                            <h5>Sả</h5>
+                        </div>
+                        <div class="spice-card-back">
+                            <h5>Sả</h5>
+                            <p>Thơm nồng, dùng để ướp thịt, nấu nước dùng cho bún bò Huế, tạo hương vị đặc trưng.</p>
+                            <p><strong>Nơi sản xuất:</strong> Huế</p>
+                            <p><strong>Cách dùng:</strong> Băm nhỏ ướp thịt hoặc đập dập nấu nước dùng.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="spice-card" data-spice="nghe">
+                    <div class="spice-card-inner">
+                        <div class="spice-card-front">
+                            <img src="../img/trangchu/mientrung/nghe.jfif" alt="Nghệ">
+                            <h5>Nghệ</h5>
+                        </div>
+                        <div class="spice-card-back">
+                            <h5>Nghệ</h5>
+                            <p>Tạo màu vàng bắt mắt cho mì Quảng, bún bò, đồng thời có lợi cho sức khỏe.</p>
+                            <p><strong>Nơi sản xuất:</strong> Quảng Nam</p>
+                            <p><strong>Cách dùng:</strong> Giã nhỏ hoặc xay để thêm vào nước dùng.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="spice-card" data-spice="tieu-rung">
+                    <div class="spice-card-inner">
+                        <div class="spice-card-front">
+                            <img src="../img/trangchu/mientrung/tieu.jfif" alt="Tiêu rừng">
+                            <h5>Tiêu rừng</h5>
+                        </div>
+                        <div class="spice-card-back">
+                            <h5>Tiêu rừng</h5>
+                            <p>Cay nhẹ, thơm đặc trưng, dùng trong các món nướng như nem lụi, thịt nướng.</p>
+                            <p><strong>Nơi sản xuất:</strong> Kontum</p>
+                            <p><strong>Cách dùng:</strong> Rắc lên món nướng hoặc ướp thịt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Dishes -->
+    <section id="dishes" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Món ăn tiêu biểu</h2>
+            <p class="text-center mb-4">Khám phá những món ăn đậm chất miền Trung, từ cung đình Huế đến chợ quê Đà Nẵng.
+            </p>
+            <div class="filter-menu">
+                <button class="filter-btn active" data-region="all">Tất cả</button>
+                <button class="filter-btn" data-region="hue">Huế</button>
+                <button class="filter-btn" data-region="danang">Đà Nẵng</button>
+                <button class="filter-btn" data-region="quangnam">Quảng Nam</button>
+                <button class="filter-btn" data-region="quangngai">Quảng Ngãi</button>
+            </div>
+            <div class="dish-grid" id="dishGrid">
+                <div class="dish-card" data-region="danang">
+                    <img src="../img/trangchu/mientrung/miquang.jfif" alt="Mì Quảng">
+                    <div class="dish-card-body">
+                        <h5 class="dish-card-title">Mì Quảng - Đà Nẵng</h5>
+                        <p class="dish-card-text">Sợi mì gạo dai, nước dùng đậm đà, topping tôm, thịt, bánh tráng giòn.
+                        </p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#miQuangModal">Cách
+                            làm</button>
+                    </div>
+                </div>
+                <div class="dish-card" data-region="hue">
+                    <img src="../img/trangchu/mientrung/banhbeo.jfif" alt="Bánh bèo Huế">
+                    <div class="dish-card-body">
+                        <h5 class="dish-card-title">Bánh bèo Huế</h5>
+                        <p class="dish-card-text">Chén bánh dẻo mịn, topping tôm chấy, hành phi, chấm mắm nêm cay nồng.
+                        </p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banhBeoModal">Cách
+                            làm</button>
+                    </div>
+                </div>
+                <div class="dish-card" data-region="quangnam">
+                    <img src="../img/trangchu/mientrung/caolau.jfif" alt="Cao lầu Hội An">
+                    <div class="dish-card-body">
+                        <h5 class="dish-card-title">Cao lầu Hội An</h5>
+                        <p class="dish-card-text">Sợi mì dai, thịt heo xá xíu, rau sống, nước dùng đậm đà phố cổ.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#caoLauModal">Cách
+                            làm</button>
+                    </div>
+                </div>
+                <div class="dish-card" data-region="hue">
+                    <img src="../img/trangchu/mientrung/bunbo.jfif" alt="Bún bò Huế">
+                    <div class="dish-card-body">
+                        <h5 class="dish-card-title">Bún bò Huế</h5>
+                        <p class="dish-card-text">Nước dùng cay nồng, thịt bò, giò heo, tiết luộc, ăn kèm rau sống.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bunBoModal">Cách
+                            làm</button>
+                    </div>
+                </div>
+                <div class="dish-card" data-region="hue">
+                    <img src="../img/trangchu/mientrung/nem.jfif" alt="Nem lụi">
+                    <div class="dish-card-body">
+                        <h5 class="dish-card-title">Nem lụi - Huế</h5>
+                        <p class="dish-card-text">Nem thịt nướng trên que tre, chấm mắm nêm, cuốn bánh tráng thơm ngon.
+                        </p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#nemLuiModal">Cách
+                            làm</button>
+                    </div>
+                </div>
+                <div class="dish-card" data-region="hue">
+                    <img src="../img/trangchu/mientrung/banhkhoai.jfif" alt="Bánh khoái">
+                    <div class="dish-card-body">
+                        <h5 class="dish-card-title">Bánh khoái - Huế</h5>
+                        <p class="dish-card-text">Bánh chiên giòn, nhân tôm, thịt, giá, chấm nước lèo đặc trưng.</p>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#banhKhoaiModal">Cách
+                            làm</button>
+                    </div>
+                </div>
+            </div>
+            <div id="randomDishDisplay" class="text-center mt-4"></div>
+        </div>
+    </section>
+
+    <!-- Section: Dish Modals -->
+    <div class="modal fade" id="miQuangModal" tabindex="-1" aria-labelledby="miQuangModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="miQuangModalLabel">Mì Quảng - Đà Nẵng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/miquang.jfif" class="img-fluid mb-3 rounded" alt="Mì Quảng">
+                    <p>Mì Quảng – linh hồn ẩm thực Đà Nẵng, với sợi mì gạo dai, nước dùng đậm đà, topping tôm, thịt, và
+                        bánh tráng giòn rụm.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Sợi mì gạo: 1kg</li>
+                        <li>Tôm tươi: 300g</li>
+                        <li>Thịt heo: 300g</li>
+                        <li>Đậu phộng rang, bánh tráng nướng</li>
+                        <li>Rau sống, hành phi, mắm nêm</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Nấu nước dùng từ xương heo, thêm nghệ và sả. <br>2. Xào tôm, thịt với gia vị. <br>3. Trình bày mì,
+                        topping, chan nước dùng, rắc đậu phộng và hành phi.</p>
+                    <h6>Mẹo:</h6>
+                    <p>Dùng mắm nêm nguyên chất để giữ vị đậm đà. Bánh tráng nướng giòn sẽ tăng trải nghiệm.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="banhBeoModal" tabindex="-1" aria-labelledby="banhBeoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="banhBeoModalLabel">Bánh bèo Huế</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/banhbeo.jfif" class="img-fluid mb-3 rounded" alt="Bánh bèo Huế">
+                    <p>Chén bánh bèo dẻo mịn, topping tôm chấy, hành phi, chấm mắm nêm cay nồng, mang đậm nét cung đình
+                        Huế.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Bột gạo: 500g</li>
+                        <li>Tôm chấy: 200g</li>
+                        <li>Hành phi, dầu ăn</li>
+                        <li>Mắm nêm, ớt</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Pha bột gạo, đổ vào chén nhỏ, hấp chín. <br>2. Làm tôm chấy bằng cách xay tôm khô, xào với dầu. <br>3.
+                        Rắc tôm chấy, hành phi, chấm mắm nêm.</p>
+                    <h6>Mẹo:</h6>
+                    <p>Đổ bánh mỏng để giữ độ dẻo. Pha mắm nêm với tỏi và ớt tươi để tăng vị cay.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="caoLauModal" tabindex="-1" aria-labelledby="caoLauModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="caoLauModalLabel">Cao lầu Hội An</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/caolau.jfif" class="img-fluid mb-3 rounded"
+                        alt="Cao lầu Hội An">
+                    <p>Sợi mì dai, thịt heo xá xíu, rau sống tươi, nước dùng đậm đà, mang hương vị phố cổ Hội An.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Sợi cao lầu: 1kg</li>
+                        <li>Thịt heo: 300g</li>
+                        <li>Rau sống, giá đỗ</li>
+                        <li>Nước dùng, xá xíu</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Luộc sợi cao lầu, để ráo. <br>2. Ướp và xá xíu thịt heo. <br>3. Trình bày mì, thịt, rau sống, chan
+                        nước dùng.</p>
+                    <h6>Mẹo:</h6>
+                    <p>Sợi cao lầu cần dai, không quá mềm. Thêm ít bột chiên giòn lên trên để tăng độ hấp dẫn.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="bunBoModal" tabindex="-1" aria-labelledby="bunBoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bunBoModalLabel">Bún bò Huế</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/bunbo.jfif" class="img-fluid mb-3 rounded" alt="Bún bò Huế">
+                    <p>Nước dùng cay nồng, thịt bò, giò heo, tiết luộc, ăn kèm rau sống, là món ăn đậm chất Huế.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Bún gạo: 1kg</li>
+                        <li>Thịt bò: 500g</li>
+                        <li>Giò heo, tiết luộc</li>
+                        <li>Sả, ớt, mắm ruốc</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Nấu nước dùng từ xương bò, sả, mắm ruốc. <br>2. Luộc bún, chuẩn bị thịt bò và giò heo. <br>3. Trình
+                        bày bún, topping, chan nước dùng, thêm rau sống.</p>
+                    <h6>Mẹo:</h6>
+                    <p>Thêm mắm ruốc từ từ để nước dùng không quá nồng. Dùng ớt tươi để tăng vị cay.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="nemLuiModal" tabindex="-1" aria-labelledby="nemLuiModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nemLuiModalLabel">Nem lụi - Huế</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/nem.jfif" class="img-fluid mb-3 rounded" alt="Nem lụi">
+                    <p>Nem thịt nướng trên que tre, chấm mắm nêm, cuốn bánh tráng, mang hương vị dân dã Huế.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Thịt heo băm: 500g</li>
+                        <li>Que tre, bánh tráng</li>
+                        <li>Mắm nêm, tỏi, ớt</li>
+                        <li>Rau sống</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Ướp thịt với tỏi, sả, tiêu. <br>2. Cuốn thịt quanh que tre, nướng trên than hoa. <br>3. Cuốn nem với
+                        bánh tráng, rau sống, chấm mắm nêm.</p>
+                    <h6>Mẹo:</h6>
+                    <p>Nướng nem trên than hoa để giữ mùi thơm. Pha mắm nêm với dứa băm để tăng vị ngọt.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="banhKhoaiModal" tabindex="-1" aria-labelledby="banhKhoaiModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="banhKhoaiModalLabel">Bánh khoái - Huế</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/banhkhoai.jfif" class="img-fluid mb-3 rounded" alt="Bánh khoái">
+                    <p>Bánh chiên giòn, nhân tôm, thịt, giá, chấm nước lèo đặc trưng, là món ăn vặt nổi tiếng Huế.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Bột gạo: 500g</li>
+                        <li>Tôm, thịt heo: 300g</li>
+                        <li>Giá đỗ, hành lá</li>
+                        <li>Nước lèo (mắm, gan heo)</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Pha bột gạo với nước, thêm trứng. <br>2. Chiên bánh với nhân tôm, thịt, giá. <br>3. Pha nước lèo từ
+                        mắm, gan heo, đậu phộng.</p>
+                    <h6>Mẹo:</h6>
+                    <p>Chiên bánh trên chảo nóng để giòn vỏ. Thêm ít mè rang vào nước lèo để tăng hương vị.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Culinary Stories -->
+    <section id="culinary-stories" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Chuyện ẩm thực</h2>
+            <p class="text-center mb-4">Lắng nghe những câu chuyện từ các đầu bếp và nghệ nhân, nơi tâm hồn miền Trung
+                được gửi gắm qua từng món ăn.</p>
+            <div class="timeline-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <img src="../img/trangchu/mientrung/ton-nu-thi-ha.jpg" alt="Bà Tôn Nữ Thị Hà">
+                        <div class="timeline-item-content">
+                            <h5>Bà Tôn Nữ Thị Hà</h5>
+                            <p class="quote">"Bún bò Huế không chỉ là món ăn, mà là ký ức về những ngày mẹ tôi nấu nước
+                                dùng thơm lừng cả xóm."</p>
+                            <p class="dish">Món đặc trưng: Bún bò Huế</p>
+                            <img src="../img/trangchu/mientrung/bunbo.jfif" alt="Bún bò Huế">
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <img src="../img/trangchu/mientrung/nguyen-van-ty.jpg" alt="Ông Nguyễn Văn Tý">
+                        <div class="timeline-item-content">
+                            <h5>Ông Nguyễn Văn Tý</h5>
+                            <p class="quote">"Mì Quảng phải có cái hồn của đất Quảng: nước lèo đậm, bánh tráng giòn, rau
+                                sống tươi."</p>
+                            <p class="dish">Món đặc trưng: Mì Quảng</p>
+                            <img src="../img/trangchu/mientrung/miquang.jfif" alt="Mì Quảng">
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <img src="../img/trangchu/mientrung/le-thi-hong.jfif" alt="Bà Lê Thị Hồng">
+                        <div class="timeline-item-content">
+                            <h5>Bà Lê Thị Hồng</h5>
+                            <p class="quote">"Cao lầu Hội An là câu chuyện về phố cổ, mỗi sợi mì đều mang hương vị của
+                                thời gian."</p>
+                            <p class="dish">Món đặc trưng: Cao lầu</p>
+                            <img src="../img/trangchu/mientrung/caolau.jfif" alt="Cao lầu">
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <img src="../img/trangchu/mientrung/nguyen-van-ty.jpg" alt="Ông Trần Văn Sanh">
+                        <div class="timeline-item-content">
+                            <h5>Ông Trần Văn Sanh</h5>
+                            <p class="quote">"Nem lụi phải nướng trên than hoa, để khói quấn vào từng miếng thịt mới
+                                đúng điệu."</p>
+                            <p class="dish">Món đặc trưng: Nem lụi</p>
+                            <img src="../img/trangchu/mientrung/nem.jfif" alt="Nem lụi">
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <img src="../img/trangchu/mientrung/le-thi-hong.jfif" alt="Bà Nguyễn Thị Lan">
+                        <div class="timeline-item-content">
+                            <h5>Bà Nguyễn Thị Lan</h5>
+                            <p class="quote">"Bánh bèo Huế cần sự tỉ mỉ, từ bột gạo đến tôm chấy, để giữ được cái tinh
+                                tế của cung đình."</p>
+                            <p class="dish">Món đặc trưng: Bánh bèo</p>
+                            <img src="../img/trangchu/mientrung/banhbeo.jfif" alt="Bánh bèo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i> Trước</button>
+                <button class="nav-btn" id="nextBtn">Tiếp <i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Ceremonial Meal -->
+    <section id="ceremonial-meal" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Mâm cơm ngày lễ</h2>
+            <p class="text-center mb-4">Mâm cơm cúng tổ tiên trong các dịp lễ lớn như Tết, Giỗ, Rằm tháng Bảy, thể hiện
+                lòng thành kính và văn hóa tâm linh miền Trung.</p>
+            <div class="meal-container">
+                <img src="../img/trangchu/mientrung/mamcung.jfif" class="meal-image" alt="Mâm cơm cúng">
+                <div class="dish-circle" data-bs-toggle="modal" data-bs-target="#banhChungModal">
+                    <img src="../img/trangchu/mientrung/banhtet.jfif" alt="Bánh chưng dài">
+                    <div class="dish-tooltip">Bánh chưng dài: Biểu tượng đất trời, đoàn viên.</div>
+                </div>
+                <div class="dish-circle" data-bs-toggle="modal" data-bs-target="#chaBiModal">
+                    <img src="../img/trangchu/mientrung/chabi.jfif" alt="Chả bì">
+                    <div class="dish-tooltip">Chả bì: Hương vị đậm đà, cầu may mắn.</div>
+                </div>
+                <div class="dish-circle" data-bs-toggle="modal" data-bs-target="#thitHeoLuocModal">
+                    <img src="../img/trangchu/mientrung/thitluoc.jfif" alt="Thịt heo luộc">
+                    <div class="dish-tooltip">Thịt heo luộc: Đơn sơ, thể hiện lòng thành.</div>
+                </div>
+                <div class="dish-circle" data-bs-toggle="modal" data-bs-target="#nemChuaModal">
+                    <img src="../img/trangchu/mientrung/nemchua.jfif" alt="Nem chua">
+                    <div class="dish-tooltip">Nem chua: Cay nồng, cầu sức khỏe.</div>
+                </div>
+                <div class="dish-circle" data-bs-toggle="modal" data-bs-target="#duaMonModal">
+                    <img src="../img/trangchu/mientrung/duamon.jfif" alt="Dưa món">
+                    <div class="dish-tooltip">Dưa món: Giòn ngon, cân bằng hương vị.</div>
+                </div>
+            </div>
+            <button class="learn-more-btn" data-bs-toggle="modal" data-bs-target="#ceremonialOverviewModal">Tìm hiểu ý
+                nghĩa</button>
+        </div>
+    </section>
+
+    <!-- Section: Ceremonial Meal Modals -->
+    <div class="modal fade" id="banhChungModal" tabindex="-1" aria-labelledby="banhChungModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="banhChungModalLabel">Bánh chưng dài</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/banhtet.jfif" class="img-fluid mb-3 rounded"
+                        alt="Bánh chưng dài">
+                    <p>Bánh chưng dài là biểu tượng của đất trời, mang ý nghĩa đoàn viên, lòng biết ơn tổ tiên trong các
+                        dịp lễ lớn như Tết.</p>
+                    <h6>Ý nghĩa văn hóa:</h6>
+                    <p>Hình dáng dài tượng trưng cho đất, gói bằng lá dong, nhân đậu xanh, thịt heo, gạo nếp, thể hiện
+                        sự hài hòa và trù phú.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Gạo nếp: 1kg</li>
+                        <li>Đậu xanh: 500g</li>
+                        <li>Thịt heo: 300g</li>
+                        <li>Lá dong, lạt tre</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Ngâm gạo nếp và đậu xanh qua đêm. 2. Ướp thịt heo với muối, tiêu. 3. Gói bánh bằng lá dong,
+                        luộc 10-12 giờ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="chaBiModal" tabindex="-1" aria-labelledby="chaBiModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="chaBiModalLabel">Chả bì</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/chabi.jfif" class="img-fluid mb-3 rounded" alt="Chả bì">
+                    <p>Chả bì là món ăn đậm đà, thường xuất hiện trong mâm cúng, cầu mong may mắn và thịnh vượng.</p>
+                    <h6>Ý nghĩa văn hóa:</h6>
+                    <p>Chả bì với lớp bì giòn và thịt thơm thể hiện sự phong phú, là món không thể thiếu trong các dịp
+                        lễ.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Thịt heo: 500g</li>
+                        <li>Bì heo: 200g</li>
+                        <li>Tỏi, tiêu, đường</li>
+                        <li>Lá chuối</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Xay thịt heo, trộn với bì, gia vị. 2. Gói chả trong lá chuối. 3. Hấp chả trong 1 giờ, để
+                        nguội.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="thitHeoLuocModal" tabindex="-1" aria-labelledby="thitHeoLuocModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="thitHeoLuocModalLabel">Thịt heo luộc</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/thitluoc.jfif" class="img-fluid mb-3 rounded"
+                        alt="Thịt heo luộc">
+                    <p>Thịt heo luộc đơn sơ nhưng thể hiện lòng thành kính với tổ tiên, thường chấm với mắm nêm.</p>
+                    <h6>Ý nghĩa văn hóa:</h6>
+                    <p>Món ăn giản dị, tượng trưng cho sự chân thành, lòng biết ơn và sự thanh tịnh trong mâm cúng.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Thịt heo ba chỉ: 500g</li>
+                        <li>Muối, gừng</li>
+                        <li>Mắm nêm</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Luộc thịt heo với muối và gừng trong 20-30 phút. 2. Thái mỏng, bày lên đĩa. 3. Chấm với mắm
+                        nêm pha tỏi ớt.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="nemChuaModal" tabindex="-1" aria-labelledby="nemChuaModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="nemChuaModalLabel">Nem chua</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/nemchua.jfif" class="img-fluid mb-3 rounded" alt="Nem chua">
+                    <p>Nem chua cay nồng, thường xuất hiện trong mâm cúng để cầu sức khỏe và sự phát triển.</p>
+                    <h6>Ý nghĩa văn hóa:</h6>
+                    <p>Vị chua cay của nem chua tượng trưng cho sự mạnh mẽ, kiên cường, phù hợp với tinh thần miền
+                        Trung.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Thịt heo nạc: 500g</li>
+                        <li>Bì heo: 200g</li>
+                        <li>Tỏi, ớt, đường, muối</li>
+                        <li>Lá chuối</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Xay thịt, trộn với bì, tỏi, ớt, gia vị. 2. Gói nem trong lá chuối. 3. Để lên men 2-3 ngày ở
+                        nhiệt độ phòng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="duaMonModal" tabindex="-1" aria-labelledby="duaMonModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="duaMonModalLabel">Dưa món</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/trangchu/mientrung/duamon.jfif" class="img-fluid mb-3 rounded" alt="Dưa món">
+                    <p>Dưa món giòn ngon, cân bằng vị mặn ngọt, là món không thể thiếu trong mâm cúng miền Trung.</p>
+                    <h6>Ý nghĩa văn hóa:</h6>
+                    <p>Đĩa dưa món tượng trưng cho sự hài hòa, mang lại cảm giác nhẹ nhàng, thanh mát cho mâm cúng.</p>
+                    <h6>Nguyên liệu chính:</h6>
+                    <ul>
+                        <li>Cà rốt, đu đủ, củ cải: 500g</li>
+                        <li>Nước mắm, đường, tỏi</li>
+                        <li>Ớt tươi</li>
+                    </ul>
+                    <h6>Cách làm:</h6>
+                    <p>1. Thái mỏng cà rốt, đu đủ, củ cải, ngâm muối, phơi héo. 2. Pha nước mắm với đường, tỏi, ớt. 3.
+                        Trộn dưa với nước mắm, để 1-2 ngày.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="ceremonialOverviewModal" tabindex="-1" aria-labelledby="ceremonialOverviewModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="ceremonialOverviewModalLabel">Ý nghĩa mâm cơm ngày lễ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Mâm cơm cúng tổ tiên trong các dịp lễ lớn như Tết, Giỗ, hay Rằm tháng Bảy là nét văn hóa tâm linh
+                        đặc trưng của miền Trung. Mỗi món ăn không chỉ ngon mà còn mang ý nghĩa sâu sắc:</p>
+                    <ul>
+                        <li><strong>Bánh chưng dài</strong>: Biểu tượng đất trời, cầu mong đoàn viên và trù phú.</li>
+                        <li><strong>Chả bì</strong>: Thể hiện sự phong phú, cầu may mắn và thịnh vượng.</li>
+                        <li><strong>Thịt heo luộc</strong>: Giản dị, biểu tượng lòng thành kính và sự thanh tịnh.</li>
+                        <li><strong>Nem chua</strong>: Vị cay nồng, cầu sức khỏe và sự mạnh mẽ.</li>
+                        <li><strong>Dưa món</strong>: Giòn ngon, mang sự hài hòa và thanh mát cho mâm cúng.</li>
+                    </ul>
+                    <p>Mâm cơm là cầu nối giữa con người và tổ tiên, thể hiện lòng biết ơn và sự gắn kết gia đình trong
+                        văn hóa miền Trung.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Seasonal Cuisine -->
+    <section id="seasonal-cuisine" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Ẩm thực theo mùa</h2>
+            <p class="text-center mb-4">Mỗi mùa ở miền Trung mang đến những món ăn độc đáo, hòa quyện với thời tiết và
+                văn hóa địa phương.</p>
+            <div id="seasonalSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#seasonalSlider" data-bs-slide-to="0" class="active"
+                        aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#seasonalSlider" data-bs-slide-to="1"
+                        aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#seasonalSlider" data-bs-slide-to="2"
+                        aria-label="Slide 3"></button>
+                </div>
+                <div class="carousel-inner">
+                    <div class="carousel-item active summer">
+                        <div class="dish-content">
+                            <h5>Chè bắp Hội An & Gỏi sứa trộn mè</h5>
+                            <img src="../img/trangchu/mientrung/che.jfif" alt="Chè bắp Hội An">
+                            <p>Mùa hè nắng vàng, chè bắp Hội An ngọt thanh, mát lành cùng gỏi sứa trộn mè giòn sần sật
+                                là lựa chọn tuyệt vời.</p>
+                            <h6>Công thức chè bắp:</h6>
+                            <p>1. Luộc bắp non, cạo hạt, nấu với nước. 2. Thêm đường, nước cốt dừa, nấu sôi. 3. Thưởng
+                                thức lạnh với đá.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item rainy">
+                        <div class="dish-content">
+                            <h5>Bún bò Huế & Bánh bột lọc gói lá chuối</h5>
+                            <img src="../img/trangchu/mientrung/bunbo.jfif" alt="Bún bò Huế">
+                            <p>Mùa mưa se lạnh, bún bò Huế cay nồng, nóng hổi cùng bánh bột lọc gói lá chuối thơm ngon
+                                làm ấm lòng người.</p>
+                            <h6>Công thức bánh bột lọc:</h6>
+                            <p>1. Nhào bột năng với nước nóng. 2. Làm nhân tôm, thịt, gói trong lá chuối. 3. Hấp 15-20
+                                phút, chấm mắm ớt.</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item tet">
+                        <div class="dish-content">
+                            <h5>Bánh tét & Thịt ngâm mắm</h5>
+                            <img src="../img/trangchu/mientrung/banhtet.jfif" alt="Bánh tét">
+                            <p>Mùa Tết đoàn viên, bánh tét dẻo thơm và thịt ngâm mắm đậm đà là món ăn không thể thiếu
+                                trên mâm cơm.</p>
+                            <h6>Công thức thịt ngâm mắm:</h6>
+                            <p>1. Luộc thịt heo, thái mỏng. 2. Pha nước mắm với đường, tỏi, ớt. 3. Ngâm thịt trong nước
+                                mắm 2-3 ngày.</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#seasonalSlider"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#seasonalSlider"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Video Experience -->
+    <section id="video-experience" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Video trải nghiệm</h2>
+            <p class="text-center mb-4">Khám phá quy trình làm bánh bèo tại một quán nhỏ ở Huế, nơi sự tỉ mỉ tạo nên
+                tinh hoa ẩm thực miền Trung.</p>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <iframe id="banhBeoVideo" src="https://www.youtube.com/embed/B_QvblScABg?si=8ZEeeMmwdc-sDEzq"
+                        title="Làm bánh bèo Huế" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen></iframe>
+                    <div class="play-button" id="playButton"></div>
+                </div>
+                <p class="video-caption">Bánh bèo Huế – Tinh hoa trong từng chén nhỏ</p>
+            </div>
+            <a href="https://www.youtube.com/channel/UC_FAKE_CHANNEL" target="_blank" class="more-videos-btn">Xem thêm
+                video</a>
+        </div>
+    </section>
+
+    <!-- Section: Instagram Feed -->
+    <section id="instagram-feed" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Instagram Feed</h2>
+            <p class="text-center mb-4">Khám phá ẩm thực miền Trung qua lăng kính của các food blogger và chia sẻ món ăn
+                yêu thích của bạn!</p>
+            <div class="feed-container">
+                <div class="feed-item ripple">
+                    <img src="../img/trangchu/mientrung/miquang.jfif" alt="Mì Quảng">
+                    <div class="feed-caption">
+                        <p><span class="username">@danangfoodie</span>: Tô mì Quảng đậm đà, topping tôm, thịt, bánh
+                            tráng giòn rụm!</p>
+                    </div>
+                </div>
+                <div class="feed-item ripple">
+                    <img src="../img/trangchu/mientrung/banhtrangcuonthitheo.jfif" alt="Bánh tráng cuốn thịt heo">
+                    <div class="feed-caption">
+                        <p><span class="username">@huefoodies</span>: Bánh tráng cuốn thịt heo, rau sống tươi, chấm mắm
+                            nêm cay nồng.</p>
+                    </div>
+                </div>
+                <div class="feed-item ripple">
+                    <img src="../img/trangchu/mientrung/bunbo.jfif" alt="Bún bò Huế">
+                    <div class="feed-caption">
+                        <p><span class="username">@centralvietnam.eats</span>: Bún bò Huế cay nồng, nóng hổi, không thể
+                            cưỡng lại!</p>
+                    </div>
+                </div>
+            </div>
+            <button class="upload-btn" data-bs-toggle="modal" data-bs-target="#uploadModal">Đăng ảnh của bạn</button>
+        </div>
+    </section>
+
+    <!-- Section: Instagram Upload Modal -->
+    <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="uploadModalLabel">Chia sẻ món ăn của bạn</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadForm">
+                        <label for="username">Tên người dùng Instagram</label>
+                        <input type="text" id="username" name="username" placeholder="@username" required>
+                        <label for="dishName">Tên món ăn</label>
+                        <input type="text" id="dishName" name="dishName" placeholder="Ví dụ: Mì Quảng" required>
+                        <label for="caption">Mô tả</label>
+                        <textarea id="caption" name="caption" rows="4" placeholder="Chia sẻ cảm nhận về món ăn..."
+                            required></textarea>
+                        <label for="imageUpload">Tải ảnh món ăn</label>
+                        <input type="file" id="imageUpload" name="imageUpload" accept="image/*" required>
+                        <button type="submit">Đăng bài</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="foot-content">
+        <div class="top-bar">
+        </div>
+        <div class="search-panel">
+            <div class="search-filter">
+                <input type="text" id="restaurantSearch" class="search-input" placeholder="Tìm quán ăn...">
+                <select id="cityFilter">
+                    <option value="all">Tất cả tỉnh thành</option>
+                    <option value="hue">Huế</option>
+                    <option value="danang">Đà Nẵng</option>
+                    <option value="quangnam">Quảng Nam</option>
+                    <option value="quangngai">Quảng Ngãi</option>
+                </select>
+                <button class="search-btn" onclick="searchRestaurants()"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="container">
+            <div class="places-list" id="placesList">
+                <div class="loading">Đang tải...</div>
+            </div>
+            <div id="map"></div>
+        </div>
+    </section>
+
+    <div id="footer"></div>
+
+    <script src="../js/loadLayout.js"></script>
+    <script src="../js/mientrung.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script>
+        const places = [
+            {
+                name: "Bún chả cá Hờn",
+                address: "86 Quang Trung, Hải Châu, Đà Nẵng, Việt Nam",
+                distance: "~1,2 km",
+                lat: 16.070647,
+                lng: 108.216278,
+                openTime: "06:00 – 21:00",
+                price: "30.000 – 50.000 VNĐ",
+                city: "danang"
+            },
+            {
+                name: "Bánh canh Bà Thu",
+                address: "22 Nguyễn Chí Thanh, Hải Châu, Đà Nẵng, Việt Nam",
+                distance: "~1,4 km",
+                lat: 16.069034,
+                lng: 108.214624,
+                openTime: "07:00 – 22:00",
+                price: "25.000 – 40.000 VNĐ",
+                city: "danang"
+            },
+            {
+                name: "Bánh đập Phan Châu Trinh",
+                address: "251 Phan Châu Trinh, Hải Châu, Đà Nẵng, Việt Nam",
+                distance: "~1,8 km",
+                lat: 16.061515,
+                lng: 108.219543,
+                openTime: "08:00 – 20:00",
+                price: "15.000 – 25.000 VNĐ",
+                city: "danang"
+            }
+        ];
+
+        // Initialize Leaflet map
+        const map = L.map("map").setView([16.0678, 108.2208], 14);
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "© OpenStreetMap"
+        }).addTo(map);
+
+        let markers = [];
+        function updateMapMarkers(filteredPlaces) {
+            markers.forEach(marker => marker.remove());
+            markers = [];
+            filteredPlaces.forEach(place => {
+                const marker = L.marker([place.lat, place.lng])
+                    .addTo(map)
+                    .bindPopup(`<b>${place.name}</b><br>${place.address}`);
+                markers.push(marker);
+            });
+        }
+
+        function displayPlaces(filteredPlaces) {
+            const listEl = document.getElementById("placesList");
+            listEl.innerHTML = "";
+
+            if (filteredPlaces.length === 0) {
+                listEl.innerHTML = "<p>Không tìm thấy kết quả phù hợp.</p>";
+                return;
+            }
+
+            filteredPlaces.forEach((place, index) => {
+                const item = document.createElement("div");
+                item.className = "place-item";
+                item.innerHTML = `
+          <h4>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}"
+               target="_blank"
+               style="color: #0c4c3f; text-decoration: none; font-weight: bold;">
+              ${place.name}
+            </a>
+          </h4>
+          <p>
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.address)}"
+               target="_blank"
+               style="color: #555; text-decoration: none;">
+              ${place.address}
+            </a>
+          </p>
+          <p>${place.distance}</p>
+          <span class="see-more" onclick="toggleInfo(this, '${place.openTime}', '${place.price}')">Xem thêm</span>
+        `;
+                listEl.appendChild(item);
+            });
+
+            observePlaceItems();
+        }
+
+        function toggleInfo(el, openTime, price) {
+            const next = el.nextElementSibling;
+            if (next && next.classList.contains("extra-info")) {
+                next.remove();
+            } else {
+                const extra = document.createElement("div");
+                extra.className = "extra-info";
+                extra.innerHTML = `
+          <p>Giờ mở cửa: ${openTime}</p>
+          <p>Giá: ${price}</p>
+        `;
+                el.parentNode.insertBefore(extra, el.nextSibling);
+            }
+        }
+
+        function searchRestaurants() {
+            const keyword = document.getElementById("restaurantSearch").value.toLowerCase();
+            const city = document.getElementById("cityFilter").value;
+            const filtered = places.filter(
+                place =>
+                    (place.name.toLowerCase().includes(keyword) ||
+                        place.address.toLowerCase().includes(keyword)) &&
+                    (city === "all" || place.city === city)
+            );
+            displayPlaces(filtered);
+            updateMapMarkers(filtered);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const placesObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("animate");
+                        entry.target.style.animationDelay = `${index * 0.1}s`;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px"
+            });
+
+            window.observePlaceItems = function () {
+                const placeItems = document.querySelectorAll(".place-item");
+                placeItems.forEach(item => placesObserver.observe(item));
+            };
+
+            displayPlaces(places);
+            updateMapMarkers(places);
+        });
+    </script>
+</body>
+
+</html>
